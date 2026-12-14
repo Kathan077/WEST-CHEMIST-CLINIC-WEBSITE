@@ -72,14 +72,14 @@ const DEFAULT_SLIDES = [
         id: "1",
         image: '/images/0a198cad-eabf-40b6-81dc-45dbd61ed432.png',
         fallback: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1400&q=90',
-        badge:   'Expert Healthcare',
+        badge:   'Your Local Northampton Pharmacy',
         badgeIcon: 'stethoscope',
-        words1:  ['Your', 'Health,'],
-        words2:  ['Our', 'Priority.'],
-        desc:    'Expert pharmaceutical care and professional health advice — all in one trusted pharmacy.',
+        words1:  ['Expert', 'Healthcare.'],
+        words2:  ['Closer', 'To Home.'],
+        desc:    'NHS pharmacy services, private health clinics, travel vaccinations, and personalised weight management in Northampton. GPhC Registered (1035465).',
         cta:     'Book an Appointment',
         ctaUrl:  '/book-appointment',
-        secondaryCta: 'Our Services',
+        secondaryCta: 'Explore Services',
         secondaryCtaUrl: '/services',
         overlay: ['rgba(15,4,40,0.70)', 'rgba(15,4,40,0.20)'],
     },
@@ -116,8 +116,8 @@ const DEFAULT_SLIDES = [
 ];
 
 const DEFAULT_STATS = [
-    { number: '2K+', label: 'Happy Patients' },
-    { number: '98%', label: 'Satisfaction' }
+    { number: '1035465', label: 'GPhC Registered' },
+    { number: 'NN2 7HG', label: 'Northampton Pharmacy' }
 ];
 
 const DURATION = 6000;

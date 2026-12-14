@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const { requireAdminAuth } = require('../middleware/authMiddleware');
 const {
   getAllCategories,
   createCategory,
@@ -7,7 +8,7 @@ const {
 } = require('../controllers/categoryController');
 
 router.get('/', getAllCategories);
-router.post('/', createCategory);
-router.delete('/:id', deleteCategory);
+router.post('/', requireAdminAuth, createCategory);
+router.delete('/:id', requireAdminAuth, deleteCategory);
 
 module.exports = router;

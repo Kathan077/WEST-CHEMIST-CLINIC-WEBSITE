@@ -36,7 +36,7 @@ export default function Testimonials() {
     const [testData, setTestData] = useState({
         title: 'Trusted by our Community',
         subtitle: 'Patient Feedback',
-        desc: 'Experience pharmaceutical care delivered with genuine commitment. Read what our patients say about their experience at West Chemist.',
+        desc: 'Read verified patient feedback from people who use our Northampton community pharmacy.',
         reviews: DEFAULT_REVIEWS
     });
 
@@ -135,6 +135,30 @@ export default function Testimonials() {
                             </div>
                         </div>
                     ))}
+                </div>
+
+                <div style={{ textAlign: 'center', marginTop: '36px' }}>
+                    <a
+                        href="https://maps.google.com/?q=West+Chemist,+4+Kingsley+Park+Terrace,+Northampton+NN2+7HG,+United+Kingdom"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '8px',
+                            padding: '12px 24px',
+                            borderRadius: '999px',
+                            background: '#ffffff',
+                            border: '1.5px solid #cbd5e1',
+                            color: '#2d1b69',
+                            fontWeight: 700,
+                            fontSize: '0.9rem',
+                            textDecoration: 'none',
+                            boxShadow: '0 6px 16px rgba(15, 23, 42, 0.05)'
+                        }}
+                    >
+                        Read Verified Google Reviews for West Chemist Northampton ↗
+                    </a>
                 </div>
             </div>
         </section>

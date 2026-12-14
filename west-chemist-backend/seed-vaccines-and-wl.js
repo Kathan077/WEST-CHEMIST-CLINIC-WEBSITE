@@ -3,41 +3,22 @@ const mongoose = require('mongoose');
 const Service = require('./models/Service');
 
 const defaultServices = [
-  // --- Weight Loss ---
+  // --- Weight Management Consultation ---
   {
-    slug: 'mounjaro',
-    title: 'Mounjaro Injections',
-    cat: 'Weight Loss',
-    parentCategory: 'Weight Loss',
-    desc: 'The latest innovation in weight management. A once-weekly injection that acts as a dual GIP and GLP-1 receptor agonist, regulating appetite and slowing digestion for high-efficacy outcomes.',
-    duration: '45 Mins',
-    features: ['Once-weekly subcutaneous injection', 'Dual hormone GIP/GLP-1 activation', 'Average weight reduction up to 20.9%', 'Full pharmacist-led dosage titration'],
-    img: '/images/mounjaro_pen.png',
-    color: '#4338ca',
-    onHome: true
-  },
-  {
-    slug: 'wegovy',
-    title: 'Wegovy Injections',
-    cat: 'Weight Loss',
-    parentCategory: 'Weight Loss',
-    desc: 'A highly trusted, PHARMACYly-proven weekly injection. Mimics the GLP-1 hormone to curb hunger, increase fullness, and support portion control under medical guidance.',
+    slug: 'weight-loss-management',
+    title: 'Weight Management Consultation',
+    cat: 'Weight Management',
+    parentCategory: 'Private Services',
+    desc: 'Private, pharmacist-led consultations focused on your overall health, lifestyle, and clinical suitability. All treatment options are subject to clinical assessment and eligibility.',
     duration: '30 Mins',
-    features: ['Once-weekly subcutaneous injection', 'Mimics natural satiety GLP-1 hormone', 'Average weight loss of 15% of body weight', 'Comprehensive lifestyle & nutritional support'],
-    img: '/images/wegovy_pen.png',
+    features: [
+      'Comprehensive clinical & BMI assessment',
+      'Review of medical history and current medication',
+      'Individualised weight management & nutrition advice',
+      'Ongoing monitoring and safety reviews'
+    ],
+    img: 'https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=600&q=80',
     color: '#1a6b5c',
-    onHome: true
-  },
-  {
-    slug: 'wegovy-pills',
-    title: 'Wegovy Pills',
-    cat: 'Weight Loss',
-    parentCategory: 'Weight Loss',
-    desc: 'Oral weight management medication providing appetite regulation and weight loss support for patients preferring tablets over injections.',
-    duration: '15 Mins',
-    features: ['Daily oral capsule option', 'Regulates appetite & food intake', 'PHARMACY health & BMI monitoring', 'In-clinic prescribing & dispensing'],
-    img: 'https://images.unsplash.com/photo-1584308919139-332c34f370d5?w=600&q=80',
-    color: '#b45309',
     onHome: true
   },
   // --- Vaccinations ---

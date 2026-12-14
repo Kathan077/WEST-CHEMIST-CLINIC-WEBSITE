@@ -97,13 +97,13 @@ const alignedServices = [
     cat: "NHS Pharmacy First",
     parentCategory: "NHS Services (Pharmacy First)",
     img: "https://images.unsplash.com/photo-1559839734-2b71f1536783?w=600&q=80",
-    desc: "Free NHS PHARMACY otoscopic ear assessment and prescription treatment (if indicated) for children aged 1 to 17 under Pharmacy First.",
+    desc: "Free NHS clinical otoscopic ear assessment and advice (with appropriate NHS care if indicated) for children aged 1 to 17 under Pharmacy First.",
     duration: "15-20 Mins",
     features: [
       "Otoscope ear inspection by pharmacist",
       "Symptom and fever scoring",
-      "NHS fully funded diagnostic check",
-      "Antibiotics dispensed if criteria met"
+      "NHS fully funded clinical check",
+      "Clinically appropriate treatment if criteria met"
     ],
     color: "#005EB8"
   },
@@ -113,11 +113,11 @@ const alignedServices = [
     cat: "NHS Pharmacy First",
     parentCategory: "NHS Services (Pharmacy First)",
     img: "https://images.unsplash.com/photo-1584308919139-332c34f370d5?w=600&q=80",
-    desc: "Free NHS assessment and prescription treatment for impetigo, a common contagious bacterial skin infection.",
+    desc: "Free NHS clinical assessment and guidance for impetigo, a common contagious bacterial skin infection.",
     duration: "15 Mins",
     features: [
       "Private skin assessment",
-      "Topical or oral prescription antibiotics",
+      "Clinically appropriate treatment (if eligible)",
       "NHS Pharmacy First fully funded",
       "Contagion advice and prevention guidelines"
     ],
@@ -129,12 +129,12 @@ const alignedServices = [
     cat: "NHS Pharmacy First",
     parentCategory: "NHS Services (Pharmacy First)",
     img: "https://images.unsplash.com/photo-1576091160550-217359f4bd08?w=600&q=80",
-    desc: "Free NHS assessment and prescription antibiotic treatment for infected insect or spider bites.",
+    desc: "Free NHS clinical assessment for infected insect or spider bites, with appropriate care if criteria are met.",
     duration: "15 Mins",
     features: [
       "Local skin swelling and infection review",
       "Antihistamine and pain management tips",
-      "Prescription antibiotics where indicated",
+      "Clinically appropriate care where indicated",
       "NHS Pharmacy First funded service"
     ],
     color: "#005EB8"
@@ -145,11 +145,11 @@ const alignedServices = [
     cat: "NHS Pharmacy First",
     parentCategory: "NHS Services (Pharmacy First)",
     img: "https://images.unsplash.com/photo-1584308919139-332c34f370d5?w=600&q=80",
-    desc: "Free NHS PHARMACY assessment and rapid antiviral prescribing (if appropriate) for shingles to reduce pain and complications.",
+    desc: "Free NHS clinical assessment and appropriate NHS management advice (if eligible) for shingles to help manage pain and recovery.",
     duration: "15 Mins",
     features: [
-      "Urgent PHARMACY rash evaluation",
-      "Prescription antivirals within key window",
+      "Urgent clinical rash evaluation",
+      "Timely assessment within clinical window",
       "Neuralgia risk prevention advice",
       "NHS Pharmacy First funded service"
     ],
@@ -161,12 +161,12 @@ const alignedServices = [
     cat: "NHS Pharmacy First",
     parentCategory: "NHS Services (Pharmacy First)",
     img: "https://images.unsplash.com/photo-1559839734-2b71f1536783?w=600&q=80",
-    desc: "Free NHS assessment and relief for nasal congestion and facial pain caused by acute sinusitis, including prescription options.",
+    desc: "Free NHS assessment and relief advice for nasal congestion and facial pain caused by acute sinusitis, with appropriate care if eligible.",
     duration: "15 Mins",
     features: [
       "Sinus pressure and symptom duration check",
-      "Nasal spray and steroid option assessment",
-      "Antibiotic treatments if PHARMACYly indicated",
+      "Symptom relief and nasal care assessment",
+      "Clinically appropriate treatment if indicated",
       "NHS Pharmacy First funded service"
     ],
     color: "#005EB8"
@@ -177,12 +177,12 @@ const alignedServices = [
     cat: "NHS Pharmacy First",
     parentCategory: "NHS Services (Pharmacy First)",
     img: "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=600&q=80",
-    desc: "Free NHS FeverPAIN evaluation and PHARMACY throat swabs, with prescribing of antibiotics for confirmed bacterial sore throats.",
+    desc: "Free NHS FeverPAIN evaluation and clinical assessment for acute sore throat symptoms, with appropriate NHS care if eligible.",
     duration: "10 Mins",
     features: [
       "FeverPAIN diagnostic score assessment",
-      "PHARMACY swab verification if needed",
-      "Direct antibiotic prescribing if positive",
+      "Clinical symptom evaluation",
+      "Clinically appropriate care if indicated",
       "NHS Pharmacy First funded service"
     ],
     color: "#005EB8"
@@ -193,12 +193,12 @@ const alignedServices = [
     cat: "NHS Pharmacy First",
     parentCategory: "NHS Services (Pharmacy First)",
     img: "https://images.unsplash.com/photo-1576091160550-217359f4bd08?w=600&q=80",
-    desc: "Free NHS Pharmacy First private consultation and prescription antibiotic treatment for uncomplicated UTIs in women aged 16-64.",
+    desc: "Free NHS Pharmacy First private consultation and clinical assessment for uncomplicated UTI symptoms in women aged 16-64.",
     duration: "15 Mins",
     features: [
-      "Confidential urine sample evaluation",
-      "Accredited pharmacist diagnostics",
-      "Immediate antibiotic dispensing if suitable",
+      "Confidential symptom evaluation",
+      "Accredited pharmacist assessment",
+      "Clinically appropriate NHS care if suitable",
       "NHS Pharmacy First fully funded"
     ],
     color: "#005EB8"
@@ -511,17 +511,17 @@ const alignedServices = [
   },
   {
     slug: "travel-malaria-tablets",
-    title: "Malaria tablets",
-    cat: "Travel Immunization",
+    title: "Malaria Prevention Consultation",
+    cat: "Travel Health Consultation",
     parentCategory: "Travel Clinic",
     img: "https://images.unsplash.com/photo-1584308919139-332c34f370d5?w=600&q=80",
-    desc: "Private consultation and prescription for malaria prevention medication tailored to your specific destination.",
+    desc: "Private travel consultation to assess malaria risk for your destination and discuss clinically appropriate preventative options.",
     duration: "15 Mins",
     features: [
       "Expert travel risk profile review",
-      "Atovaquone/Proguanil (Malarone) prescribing",
-      "Doxycycline and Lariam options",
-      "Titration and side effect assessment"
+      "Individual clinical suitability check",
+      "Bite avoidance and prevention guidance",
+      "Personalised travel health advice"
     ],
     color: "#4B2D71"
   }

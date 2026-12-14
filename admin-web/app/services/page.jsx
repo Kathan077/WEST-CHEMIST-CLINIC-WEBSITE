@@ -5,6 +5,7 @@ import React, { useState, useEffect } from 'react';
 import '../patients/dashboard.css';
 import './services.css';
 import Sidebar from '@/components/Sidebar';
+import { detectPomComplianceIssues } from '@/utils/pomComplianceCheck';
 
 /* ─ SVG Icons ─ */
 const I = ({ d, s = 16 }) => (
@@ -124,6 +125,8 @@ export default function AdminServicesPage() {
     cat: '',
     parentCategory: 'Private Services',
     duration: '15 mins',
+    price: '',
+    priceNote: '',
     desc: '',
     featuresText: '',
     img: '/images/services/dispensing_medicines.jpg',
@@ -539,6 +542,8 @@ export default function AdminServicesPage() {
       cat: '',
       parentCategory: categories.length > 0 ? categories[0].name : 'Private Services',
       duration: '15 mins',
+      price: '',
+      priceNote: '',
       desc: '',
       featuresText: '',
       img: '/images/services/dispensing_medicines.jpg',
@@ -556,6 +561,8 @@ export default function AdminServicesPage() {
       cat: srv.cat || '',
       parentCategory: srv.parentCategory || (categories.length > 0 ? categories[0].name : 'Private Services'),
       duration: srv.duration || '15 mins',
+      price: srv.price || '',
+      priceNote: srv.priceNote || '',
       desc: srv.desc || '',
       featuresText: srv.features ? srv.features.join(', ') : '',
       img: srv.img || '/images/services/dispensing_medicines.jpg',
@@ -581,12 +588,20 @@ export default function AdminServicesPage() {
       cat: serviceForm.cat || serviceForm.parentCategory,
       parentCategory: serviceForm.parentCategory,
       duration: serviceForm.duration,
+      price: serviceForm.price,
+      priceNote: serviceForm.priceNote,
       desc: serviceForm.desc,
       features: featuresList,
       img: serviceForm.img,
       color: serviceForm.color,
       onHome: serviceForm.onHome
     };
+
+    const complianceFlags = detectPomComplianceIssues(payload);
+    if (complianceFlags.length > 0) {
+      showToast(`Compliance warning: remove prescription medicine references (${complianceFlags.join(', ')}) before saving.`, 'error');
+      return;
+    }
 
     try {
       if (serviceModalMode === 'add') {
@@ -2029,6 +2044,28 @@ export default function AdminServicesPage() {
                     value={serviceForm.duration}
                     onChange={(e) => setServiceForm({ ...serviceForm, duration: e.target.value })}
                     required
+                  />
+                </div>
+
+                <div className="srv_form_group">
+                  <label className="srv_label">Price (optional, e.g. £45 or Free NHS)</label>
+                  <input
+                    type="text"
+                    className="srv_input"
+                    placeholder="e.g. £45 or NHS Funded"
+                    value={serviceForm.price}
+                    onChange={(e) => setServiceForm({ ...serviceForm, price: e.target.value })}
+                  />
+                </div>
+
+                <div className="srv_form_group">
+                  <label className="srv_label">Price Note (optional)</label>
+                  <input
+                    type="text"
+                    className="srv_input"
+                    placeholder="e.g. Per consultation / Per dose"
+                    value={serviceForm.priceNote}
+                    onChange={(e) => setServiceForm({ ...serviceForm, priceNote: e.target.value })}
                   />
                 </div>
 

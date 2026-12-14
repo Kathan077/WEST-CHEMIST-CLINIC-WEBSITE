@@ -5,6 +5,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import './blog.css';
 import '../patients/dashboard.css';
 import Sidebar from '@/components/Sidebar';
+import { detectPomComplianceIssues } from '@/utils/pomComplianceCheck';
 
 /* ─ SVG Icons ─ */
 const I = ({ d, s = 16 }) => (
@@ -91,7 +92,7 @@ const SUBJECT_OPTIONS = [
   'Pharmacy News',
   'Wellness',
   'Pharmaceutical Ear Care',
-  'Aesthetics'
+  'Skin Care Consultation'
 ];
 
 /* ── Icon Picker Library ── */
@@ -937,7 +938,6 @@ export default function BlogManagerPage() {
       return;
     }
 
-    setIsSubmitting(true);
     const blogData = {
       title,
       slug: slug.trim().toLowerCase(),
@@ -948,6 +948,14 @@ export default function BlogManagerPage() {
       verificationSubtitle,
       date: editingBlog ? editingBlog.date : new Date()
     };
+
+    const complianceFlags = detectPomComplianceIssues(blogData);
+    if (complianceFlags.length > 0) {
+      showToast(`Compliance warning: remove prescription medicine references (${complianceFlags.join(', ')}) before publishing.`, 'error');
+      return;
+    }
+
+    setIsSubmitting(true);
 
     const token = localStorage.getItem('adminToken');
 

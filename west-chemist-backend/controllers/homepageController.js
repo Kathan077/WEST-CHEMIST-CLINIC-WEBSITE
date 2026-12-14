@@ -5,14 +5,14 @@ const DEFAULT_HOMEPAGE_CONTENT = {
   key: 'main',
   heroSlides: [
     {
-      badge: 'Expert Healthcare',
+      badge: 'Your Local Northampton Pharmacy',
       badgeIcon: 'stethoscope',
-      words1: ['Your', 'Health,'],
-      words2: ['Our', 'Priority.'],
-      desc: 'Expert pharmaceutical care and professional health advice — all in one trusted pharmacy.',
+      words1: ['Expert', 'Healthcare.'],
+      words2: ['Closer', 'To Home.'],
+      desc: 'NHS pharmacy services, private health clinics, travel vaccinations, and personalised weight management in Northampton. GPhC Registered (1035465).',
       cta: 'Book an Appointment',
       ctaUrl: '/book-appointment',
-      secondaryCta: 'Our Services',
+      secondaryCta: 'Explore Services',
       secondaryCtaUrl: '/services',
       image: '/images/0a198cad-eabf-40b6-81dc-45dbd61ed432.png',
       fallback: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1400&q=90',
@@ -48,8 +48,8 @@ const DEFAULT_HOMEPAGE_CONTENT = {
     }
   ],
   heroStats: [
-    { number: '2K+', label: 'Happy Patients' },
-    { number: '98%', label: 'Satisfaction' }
+    { number: '1035465', label: 'GPhC Registered' },
+    { number: 'NN2 7HG', label: 'Northampton Pharmacy' }
   ],
   aboutSection: {
     title: 'Empowering Your Wellness Journey',
@@ -74,21 +74,21 @@ const DEFAULT_HOMEPAGE_CONTENT = {
   howItWorks: {
     title: 'Your Health Journey Made Simple',
     subtitle: 'HOW WE SERVE YOU',
-    desc: 'Get expert advice and pharmacy services in three straightforward steps.',
+    desc: 'From booking request to your consultation in three straightforward steps.',
     steps: [
-      { stepNumber: '01', title: 'Choose Your Service', desc: 'Select from our wide range of pharmacy services including vaccinations, health checks, and weight management.', icon: 'search' },
-      { stepNumber: '02', title: 'Book an Appointment', desc: 'Pick a convenient date and time using our real-time calendar and securely verify your details.', icon: 'cal' },
-      { stepNumber: '03', title: 'Visit the Pharmacy', desc: 'Visit our welcoming location for your private consultation with our professional pharmacy team.', icon: 'home' }
+      { stepNumber: '01', title: 'Choose Your Service', desc: 'Select from our NHS and private pharmacy services in Northampton.', icon: 'search' },
+      { stepNumber: '02', title: 'Request an Appointment', desc: 'Pick your preferred date and time slot. Any required ID checks take place in person at the pharmacy.', icon: 'cal' },
+      { stepNumber: '03', title: 'Confirmation & Visit', desc: 'Once our pharmacy team reviews and confirms your slot, visit us at 4 Kingsley Park Terrace.', icon: 'home' }
     ]
   },
   testimonials: {
-    title: 'What Our Patients Say',
-    subtitle: 'TRUSTED COMMUNITY PHARMACY',
-    desc: 'Discover why thousands of patients trust West Chemist for their pharmaceutical care needs.',
+    title: 'Trusted by our Community',
+    subtitle: 'PATIENT FEEDBACK',
+    desc: 'Read verified patient feedback from people who use our Northampton community pharmacy.',
     reviews: [
-      { name: 'Sarah Jenkins', role: 'Northampton Resident', text: 'The travel vaccination service was incredibly fast and professional. The pharmacist answered all my questions and made me feel completely at ease.', rating: 5, avatar: '/images/reviews/sarah.jpg' },
-      { name: 'David Thompson', role: 'Patient', text: 'I have been using their medication and health consultation services for over a year. The convenience of booking appointments online and tracking my tickets is phenomenal.', rating: 5, avatar: '/images/reviews/david.jpg' },
-      { name: 'Emma Wilson', role: 'Weight Loss Client', text: 'The guided weight management program has completely changed my life. The team is supportive, highly competent, and always professional.', rating: 5, avatar: '/images/reviews/emma.jpg' }
+      { name: 'Jennifer', role: 'Verified Patient • 3 reviews', text: 'Been with West\'s for many years, they helped make caring for my grandparents easier and now I\'m house bound they help me too. The delivery staff are excellent, genuinely decent human beings, compassionate and friendly, all too rare these days.', rating: 5, service: 'Delivery Service' },
+      { name: 'Charlotte Pattison', role: 'Verified Patient • 1 review', text: 'I\'ve been using West Chemist for atleast 8-10 years, and they are probably the best chemist I\'ve ever been to. The care they provide is unmatched, nothing is ever too much trouble. Genuinely great service.', rating: 5, service: 'General Pharmacy' },
+      { name: 'Rushmi Sethi', role: 'Local Guide • 78 reviews', text: 'Excellent customer service and spacious. Clean and tidy Chemist that offered an efficient prescription collection service. Highly recommend.', rating: 5, service: 'Travel & Prescriptions' }
     ]
   },
   appointmentCta: {
@@ -148,6 +148,30 @@ const getHomepageContent = async (req, res) => {
         cms.seoSettings.metaDescription = cms.seoSettings.metaDescription.replace(/West Chemist Clinic/g, 'West Chemist').replace(/specialist health advice/g, 'expert health advice');
         cms.seoSettings.ogTitle = cms.seoSettings.ogTitle.replace(/West Chemist Clinic/g, 'West Chemist');
         cms.seoSettings.ogDescription = cms.seoSettings.ogDescription.replace(/West Chemist Clinic/g, 'West Chemist').replace(/specialist health advice/g, 'expert health advice');
+        updated = true;
+      }
+      // Clean unverified heroStats (2K+, 98%) if stored in DB
+      if (Array.isArray(cms.heroStats) && cms.heroStats.some(s => /2K\+|98%/i.test(s.number || ''))) {
+        cms.heroStats = DEFAULT_HOMEPAGE_CONTENT.heroStats;
+        cms.markModified('heroStats');
+        updated = true;
+      }
+      // Clean outdated ID-upload / instant-confirmation wording in howItWorks
+      if (cms.howItWorks && Array.isArray(cms.howItWorks.steps) && cms.howItWorks.steps.some(s => /passport|driving licence|instantly secure/i.test(s.desc || ''))) {
+        cms.howItWorks = DEFAULT_HOMEPAGE_CONTENT.howItWorks;
+        cms.markModified('howItWorks');
+        updated = true;
+      }
+      // Clean unverified "thousands of patients" claim in testimonials
+      if (cms.testimonials && cms.testimonials.desc && /thousands of patients/i.test(cms.testimonials.desc)) {
+        cms.testimonials.desc = DEFAULT_HOMEPAGE_CONTENT.testimonials.desc;
+        cms.markModified('testimonials');
+        updated = true;
+      }
+      // Update legacy generic slide 1 to local Northampton pharmacy messaging
+      if (Array.isArray(cms.heroSlides) && cms.heroSlides.length > 0 && cms.heroSlides[0].badge === 'Expert Healthcare') {
+        cms.heroSlides[0] = DEFAULT_HOMEPAGE_CONTENT.heroSlides[0];
+        cms.markModified('heroSlides');
         updated = true;
       }
       if (updated) {

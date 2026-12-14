@@ -8,25 +8,25 @@ import './HowItWorks.css';
 const DEFAULT_HOW = {
     title: 'How Does It All Work?',
     subtitle: 'Simple Process',
-    desc: 'From profile setup to securing your PHARMACY slot in just three simple steps.',
+    desc: 'From booking request to your consultation in three straightforward steps.',
     steps: [
         {
             stepNumber: '01',
             icon: 'search',
             title: 'Patient Profile',
-            desc: 'Register your personal details, select your preferred clinic location, and choose the PHARMACY or NHS service you need.'
+            desc: 'Enter your contact details and choose the NHS or private pharmacy service you need at our Northampton pharmacy.'
         },
         {
             stepNumber: '02',
-            icon: 'shield',
-            title: 'Security Verification',
-            desc: 'Complete a secure, GPhC-compliant identity check by uploading your passport or driving licence for automated identity verification.'
+            icon: 'cal',
+            title: 'Request Your Slot',
+            desc: 'Pick your preferred date and time from our live calendar. Any required ID checks take place in person at the pharmacy.'
         },
         {
             stepNumber: '03',
-            icon: 'cal',
-            title: 'Appointment Scheduler',
-            desc: 'Access our live calendar, choose your preferred time slot, and instantly secure your booking with a verified NHS-standard PHARMACY ticket.'
+            icon: 'shield',
+            title: 'Pharmacy Confirmation',
+            desc: 'Your request is reviewed by our pharmacy team, and confirmation is sent once approved—then simply visit us in Northampton.'
         }
     ]
 };

@@ -1,9 +1,11 @@
 "use client";
 import React, { useState, useEffect } from 'react';
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import './ServiceDetail.css';
 import { API_URL, getImageUrl } from '@/config';
+
+const LEGACY_POM_SLUGS = new Set(['wegovy', 'mounjaro', 'wegovy-pills', 'ozempic', 'saxenda']);
 
 // Comprehensive data mapper for all services
 const serviceData = {
@@ -56,31 +58,31 @@ const serviceData = {
         features: ["Precise Cryo-Pen Technology", "Effective for Warts, Verrucae & Tags", "Dermatological Lesion Assessment", "Minimal Discomfort & Scarring Risk", "Post-Treatment Care Protocol"]
     },
     "microneedling": {
-        title: "Medical-Grade Microneedling",
-        cat: "PHARMACY Aesthetics",
+        title: "Skin & Facial Consultation",
+        cat: "Skin Care Consultation",
         img: "https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=1200&q=80",
-        desc: "Revitalize your skin's texture and tone with our premium medical-grade microneedling service. Utilizing sterile, automated micro-needling technology, this treatment stimulates the body's natural collagen and elastin synthesis. Highly effective for reducing acne scarring, fine lines, hyperpigmentation, and enlarged pores.",
-        duration: "45 Mins",
-        features: ["Sterile Automated Microneedling Pens", "Collagen Induction Therapy", "Customized Active Serum Infusions", "Topical Anaesthesia for Comfort", "Post-Treatment Skin Recovery Kit"]
+        desc: "Book a private skin care consultation at our Northampton pharmacy to discuss your skin health concerns, skincare routine, and clinically appropriate non-surgical options.",
+        duration: "30 Mins",
+        features: ["Private In-Person Skin Consultation", "Medical History & Suitability Review", "Personalised Skin Health Advice", "Post-Consultation Care Guidance"]
     },
     "strep-a-test-&-treat": {
-        title: "Strep A Test & Treat",
+        title: "Strep A Consultation & Swab",
         cat: "Acute Care Diagnostics",
         img: "https://plus.unsplash.com/premium_photo-1664303017917-71feb142f30c?w=1200&q=80",
-        desc: "Determine the cause of severe throat infections rapidly with our point-of-care Strep A diagnostics. We conduct a rapid antigen swab test to detect Group A Streptococcus in minutes. If positive, our qualified prescribing pharmacists can issue appropriate antibiotic therapy immediately, saving you a visit to the GP.",
+        desc: "Rapid point-of-care assessment for acute sore throat symptoms, including a throat swab test where clinically indicated and advice on appropriate care options based on your assessment.",
         duration: "10 Mins",
-        features: ["Rapid Antigen Throat Swab Test", "Results in Less Than 10 Minutes", "PHARMACY Sore Throat Scoring (FeverPAIN)", "Immediate Prescribing & Dispensing", "Professional Self-Care Guidance"]
+        features: ["Rapid Point-of-Care Swab Assessment", "Results in Under 10 Minutes", "Clinical Sore Throat Scoring (FeverPAIN)", "Professional Self-Care Guidance"]
     },
     "dispensing-medicines": {
         title: "Prescription Dispensing Service",
         cat: "Essential PHARMACY Care",
         img: "https://plus.unsplash.com/premium_photo-1663040149075-8178a9c4038a?w=1200&q=80",
-        desc: "Enjoy reliable, accurate, and rapid dispensing of your NHS and private prescriptions. Every prescription undergoes a thorough PHARMACY check by our registered pharmacists to ensure safety, identify potential drug interactions, and provide you with clear guidance on dosage and administration.",
+        desc: "Enjoy reliable, accurate, and rapid dispensing of your NHS and private prescriptions. Every prescription undergoes a thorough clinical check by our registered pharmacists to ensure safety, identify potential drug interactions, and provide you with clear guidance on dosage and administration.",
         duration: "Variable",
         features: ["Accurate Electronic NHS Prescription Service (EPS)", "Thorough Pharmacist Safety Reviews", "Private Prescription Fulfillment", "Compliance & Dosette Box Preparation", "Home Delivery & Repeat Reminders"]
     },
     "blood-pressure": {
-        title: "PHARMACY Blood Pressure Screening",
+        title: "Clinical Blood Pressure Screening",
         cat: "Cardiovascular NHS Care",
         img: "https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?w=1200&q=80",
         desc: "Identify and monitor cardiovascular risks with our professional blood pressure screening service. High blood pressure (hypertension) often has no symptoms but is a major cause of stroke and heart disease. We provide accurate measurements, risk explanation, and direct referral pathways if intervention is required.",
@@ -88,44 +90,44 @@ const serviceData = {
         features: ["ISO-Validated Sphygmomanometers", "Immediate, Clear Results Interpretation", "Personalized Heart Health & Lifestyle Advice", "Direct GP Referrals for Elevated Readings", "Ambulatory Blood Pressure Monitoring (ABPM)"]
     },
     "urinary-tract-infection-service": {
-        title: "UTI Treatment (Pharmacy First)",
+        title: "UTI Consultation (Pharmacy First)",
         cat: "NHS Pharmacy First",
         img: "https://images.unsplash.com/photo-1576091160550-217359f4bd08?w=1200&q=80",
-        desc: "Access prompt assessment and effective treatment for uncomplicated urinary tract infections (UTIs). Under the NHS Pharmacy First scheme, women aged 16-64 experiencing UTI symptoms can receive a private PHARMACY consultation and, if indicated, a course of prescription antibiotics directly from our pharmacist.",
+        desc: "Access prompt clinical assessment and guidance for uncomplicated urinary tract infection symptoms. Under the NHS Pharmacy First scheme, eligible women aged 16–64 can receive a private pharmacist consultation and discuss clinically appropriate NHS care where indicated.",
         duration: "15 Mins",
-        features: ["Private, Confidential Consultation", "Rapid Symptomatic Assessment", "Prescription Antibiotics (if appropriate)", "NHS Pharmacy First Fully Funded", "Urinary Health Education"]
+        features: ["Private, Confidential Consultation", "Rapid Symptomatic Assessment", "Clinically Appropriate NHS Care (if eligible)", "NHS Pharmacy First Fully Funded", "Urinary Health Education"]
     },
     "shingles-service": {
-        title: "Shingles Treatment Service",
+        title: "Shingles Consultation Service",
         cat: "NHS Pharmacy First",
         img: "https://images.unsplash.com/photo-1584308919139-332c34f370d5?w=1200&q=80",
-        desc: "Prompt PHARMACY intervention for shingles (herpes zoster). Under the NHS Pharmacy First service, patients aged 18 and over presenting with shingles symptoms can be assessed immediately. If appropriate, antiviral medication can be prescribed to reduce the severity, duration, and risk of post-herpetic neuralgia.",
+        desc: "Prompt clinical consultation for shingles (herpes zoster). Under NHS Pharmacy First, eligible patients aged 18 and over presenting with shingles symptoms can receive a clinical assessment and discuss appropriate management options within the assessment window.",
         duration: "15 Mins",
-        features: ["Rapid Antiviral Prescribing", "Pain Management & Relief Advice", "Prevention of Neuralgic Complications", "NHS Pharmacy First Fully Funded", "Ongoing Care & Follow-Up Support"]
+        features: ["Prompt Clinical Assessment", "Pain Management & Relief Advice", "Support to Manage Complication Risks", "NHS Pharmacy First Fully Funded", "Ongoing Care & Follow-Up Support"]
     },
     "sinusitis-service": {
-        title: "Sinusitis Treatment Service",
+        title: "Sinusitis Consultation Service",
         cat: "NHS Pharmacy First",
         img: "https://images.unsplash.com/photo-1559839734-2b71f1536783?w=1200&q=80",
-        desc: "Professional assessment and relief from acute sinusitis symptoms. For individuals aged 12 and over, our prescribing PHARMACY pharmacists can evaluate nasal congestion, facial pain, and pressure to determine the appropriate treatment, which may include nasal sprays, pain relief, or antibiotics if PHARMACYly indicated.",
+        desc: "Professional assessment and relief advice for acute sinusitis symptoms. For individuals aged 12 and over, our pharmacists can evaluate nasal congestion, facial pain, and pressure and discuss appropriate self-care or NHS treatment options if clinically indicated.",
         duration: "15 Mins",
-        features: ["Comprehensive Nasal & Sinus Evaluation", "Prescription Antibiotics & Sprays", "Symptom Management Solutions", "NHS Pharmacy First Fully Funded", "Guidance on Complication Signs"]
+        features: ["Comprehensive Nasal & Sinus Evaluation", "Clinically Appropriate Care (if eligible)", "Symptom Management Solutions", "NHS Pharmacy First Fully Funded", "Guidance on Complication Signs"]
     },
     "sore-throat-service": {
-        title: "Sore Throat Treatment Service",
+        title: "Sore Throat Consultation Service",
         cat: "NHS Pharmacy First",
         img: "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=1200&q=80",
-        desc: "Fast relief and PHARMACY diagnostic evaluation for acute sore throats. Using the FeverPAIN or Centor PHARMACY scoring criteria, we assess children and adults aged 5 and over. Our PHARMACY pharmacists can advise on pain management or prescribe antibiotics if a bacterial infection is highly likely.",
+        desc: "Fast clinical evaluation for acute sore throats. Using FeverPAIN clinical scoring criteria, we assess children and adults aged 5 and over and advise on symptom relief or clinically appropriate NHS care if eligibility criteria are met.",
         duration: "10 Mins",
-        features: ["FeverPAIN PHARMACY Swab & Scoring", "Targeted Symptom Relief Advice", "Antibiotic Prescribing for Bacterial Cases", "NHS Pharmacy First Fully Funded", "Prevention of Unnecessary Antibiotic Use"]
+        features: ["FeverPAIN Clinical Scoring", "Targeted Symptom Relief Advice", "Clinically Appropriate NHS Care (if eligible)", "NHS Pharmacy First Fully Funded", "Antimicrobial Stewardship Guidance"]
     },
     "otitis-media-service": {
         title: "Acute Ear Infection (Otitis Media)",
         cat: "NHS Pharmacy First",
         img: "https://images.unsplash.com/photo-1559839734-2b71f1536783?w=1200&q=80",
-        desc: "PHARMACY otoscopic examination and treatment for acute middle ear infections in children aged 1 to 17. Our trained pharmacists evaluate ear pain, fever, and fluid build-up to provide PHARMACY management, pain relief options, and prescription antibiotics when necessary under NHS Pharmacy First.",
+        desc: "Clinical otoscopic examination and guidance for acute middle ear infections in children aged 1 to 17. Our trained pharmacists evaluate ear pain, fever, and fluid build-up to advise on symptom relief and discuss appropriate NHS care if clinically indicated under NHS Pharmacy First.",
         duration: "20 Mins",
-        features: ["Accredited Otoscopic Ear Examination", "Pediatric-Focused PHARMACY Care", "Antibiotic Treatment (when indicated)", "NHS Pharmacy First Fully Funded", "Safety-Netting & Red-Flag Guidance"]
+        features: ["Accredited Otoscopic Ear Examination", "Paediatric-Focused Clinical Care", "Clinically Appropriate NHS Care (if indicated)", "NHS Pharmacy First Fully Funded", "Safety-Netting & Red-Flag Guidance"]
     },
     "flu-vaccination": {
         title: "Influenza Vaccination Service",
@@ -144,12 +146,12 @@ const serviceData = {
         features: ["Point-of-Care Lipid & Glucose Panel", "Cardiovascular Q-Risk Assessment", "Comprehensive PHARMACY Report", "Expert Cardiovascular Lifestyle Coaching", "Physician Referral Support"]
     },
     "aesthetics": {
-        title: "Advanced Medical Aesthetics",
-        cat: "Non-Surgical Rejuvenation",
+        title: "Facial & Skin Consultation",
+        cat: "Skin Care Consultation",
         img: "https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=1200&q=80",
-        desc: "Enhance your natural features with our bespoke medical aesthetic treatments. Performed exclusively by qualified, registered PHARMACY professionals in a sterile environment, we offer customized treatment plans utilizing premium dermal fillers, skin boosters, and anti-aging injections.",
-        duration: "30-60 Mins",
-        features: ["PHARMACYly Qualified Aesthetic Practitioners", "Premium, Approved Product Range", "Sterile, Medical-Grade Environment", "Bespoke Facial Rejuvenation Plans", "Comprehensive Post-Treatment Support"]
+        desc: "Private consultation with our pharmacy team to assess your skin concerns, review suitability, and discuss clinically appropriate care options tailored to your individual profile.",
+        duration: "30 Mins",
+        features: ["Individual Clinical Assessment", "Medical History & Suitability Review", "Personalised Skin Health Guidance", "Comprehensive Follow-Up Support"]
     },
     "travel-vaccinations": {
         title: "Comprehensive Travel Vaccinations",
@@ -287,40 +289,29 @@ const serviceData = {
         duration: "20 Mins",
         features: ["Gardasil 9 Premium Protection", "Substantially Lowers Cancer Risks", "Multi-Dose Schedule for Full Protection", "Gender-Neutral PHARMACY Care", "Accredited Pharmacist Administration"]
     },
-    "wegovy": {
-        title: "Wegovy Weight Management",
-        cat: "Weight Loss",
-        img: "/images/wegovy_pen.png",
-        desc: "Wegovy® (semaglutide) is an MHRA-approved weekly injection for effective, PHARMACY weight management. Designed to mimic the GLP-1 hormone, it regulates your appetite, reduces cravings, and delays stomach emptying. Our program combines this highly effective medication with continuous clinician support to ensure safe, sustainable weight loss.",
-        duration: "30 Mins",
-        features: ["Once-Weekly Injectable Medication", "PHARMACYly Proven GLP-1 Hormone Analog", "Appetite Regulation & Craving Reduction", "Comprehensive PHARMACY Consultation Required", "Tailored Support & Titration Plan"]
-    },
-    "mounjaro": {
-        title: "Mounjaro Weight Management",
-        cat: "Weight Loss",
-        img: "/images/mounjaro_pen.png",
-        desc: "Mounjaro® (tirzepatide) represents the latest innovation in metabolic science. Acting as a dual GIP and GLP-1 receptor agonist, it offers advanced efficacy in weight reduction. Under strict PHARMACY supervision, our program provides personalized dosage schedules and tracking to maximize weight loss outcomes.",
-        duration: "45 Mins",
-        features: ["Innovative Dual Receptor Agonist (GIP & GLP-1)", "Advanced Weight Reduction Efficacy", "Personalized PHARMACY Titration Schedules", "Direct Professional Prescribing & Dispensing", "Continuous Progress Monitoring & Guidance"]
-    },
     "weight-loss-management": {
-        title: "Weight Loss Management Service",
-        cat: "Weight Loss",
+        title: "Weight Management Consultation",
+        cat: "Weight Management",
         img: "https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=1200&q=80",
-        desc: "Comprehensive PHARMACY and lifestyle guidance, including weight monitoring, side-effect management, and supportive care for your journey.",
+        desc: "Private, pharmacist-led consultations focused on your overall health, lifestyle, and clinical suitability. Includes clinical assessment, review of medical history, individualised weight management advice, and discussion of clinically appropriate options where eligible.",
         duration: "30 Mins",
-        features: ["Personalised lifestyle guidance", "Regular progress reviews", "Clinician-backed support", "Continuous health tracking"]
+        features: ["Comprehensive clinical & BMI assessment", "Review of medical history & current medication", "Individualised nutrition & lifestyle guidance", "Ongoing monitoring & safety support"]
     }
 };
 
 export default function ServiceDetail() {
     const params = useParams();
+    const router = useRouter();
     const slug = params.slug;
 
     const [service, setService] = useState(null);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
+        if (slug && LEGACY_POM_SLUGS.has(String(slug).toLowerCase())) {
+            router.replace('/weight-loss');
+            return;
+        }
         const fetchService = async () => {
             try {
                 // 1. Try to fetch the service by exact slug first
@@ -371,7 +362,7 @@ export default function ServiceDetail() {
             <div style={{ minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--t3)', fontFamily: 'inherit' }}>
                 <div style={{ textAlign: 'center' }}>
                     <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#4B2D71', marginBottom: '12px' }}>Loading service...</div>
-                    <p>Fetching PHARMACY details and credentials...</p>
+                    <p>Fetching clinical service details...</p>
                 </div>
             </div>
         );
@@ -383,7 +374,7 @@ export default function ServiceDetail() {
                 <div style={{ textAlign: 'center', padding: '24px', maxWidth: '400px' }}>
                     <div style={{ fontSize: '3rem', marginBottom: '16px' }}>🔍</div>
                     <div style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--t1)', marginBottom: '12px' }}>Service Not Found</div>
-                    <p style={{ marginBottom: '24px' }}>The requested PHARMACY service does not exist or has been moved.</p>
+                    <p style={{ marginBottom: '24px' }}>The requested pharmacy service does not exist or has been moved.</p>
                     <Link href="/" style={{ background: '#4B2D71', color: 'white', padding: '10px 20px', borderRadius: '8px', textDecoration: 'none', fontWeight: 700 }}>
                         Return to Homepage
                     </Link>
@@ -422,14 +413,27 @@ export default function ServiceDetail() {
                             <div className="sd_benefits_grid">
                                 <div className="sd_benefit_card">
                                     <div className="sd_benefit_icon">✦</div>
-                                    <h3>PHARMACY Excellence</h3>
-                                    <p>Delivered by GPHC registered pharmacists with years of specialized PHARMACY experience.</p>
+                                    <h3>Clinical Excellence</h3>
+                                    <p>Delivered by GPhC-registered pharmacists in our private Northampton consultation room.</p>
                                 </div>
                                 <div className="sd_benefit_card">
                                     <div className="sd_benefit_icon">✦</div>
                                     <h3>Patient Centric</h3>
-                                    <p>Our focus is entirely on your comfort, confidentiality, and long-term health outcomes.</p>
+                                    <p>All treatment options are subject to clinical eligibility, suitability, and professional assessment.</p>
                                 </div>
+                            </div>
+
+                            <div style={{
+                                margin: '20px 0 24px',
+                                padding: '14px 18px',
+                                background: '#F8F9FA',
+                                borderLeft: '4px solid #4B2D71',
+                                borderRadius: '8px',
+                                fontSize: '0.92rem',
+                                lineHeight: 1.55,
+                                color: '#334155'
+                            }}>
+                                <strong>Clinical Suitability Notice:</strong> Booking a consultation does not guarantee that medication will be prescribed or supplied. Every patient receives an individual assessment with our pharmacist.
                             </div>
 
                             <div className="sd_features_list">
@@ -448,7 +452,9 @@ export default function ServiceDetail() {
                         <aside className="sd_sidebar">
                             <div className="sd_booking_card">
                                 <div className="sd_card_header">
-                                    <span className="sd_price_label">Premium PHARMACY Care</span>
+                                    <span className="sd_price_label">
+                                        {service.price ? `${service.price}${service.priceNote ? ` (${service.priceNote})` : ''}` : 'Northampton Pharmacy Service'}
+                                    </span>
                                     <h3 className="sd_card_service_title">{service.title}</h3>
                                 </div>
                                 <div className="sd_card_meta">

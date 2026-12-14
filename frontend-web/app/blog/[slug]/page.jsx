@@ -50,32 +50,30 @@ const fallbackBlogs = {
         images: ["https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?w=1200&q=80"],
         date: new Date(Date.now() - 24 * 60 * 60 * 1000)
     },
-    "science-of-medical-weight-loss-wegovy": {
-        title: "The Science of Medical Weight Loss: Is Wegovy Right for You?",
-        subject: "Weight Loss",
-        description: `<p>Achieving sustainable weight loss can be an uphill battle, especially when addressing obesity as a complex, biological condition rather than a simple failure of willpower. Over recent years, medical weight loss programs utilizing Wegovy (semaglutide) have emerged as highly effective, PHARMACYly-proven solutions.</p>
-<h3>How does Wegovy work?</h3>
-<p>Wegovy® is an FDA and MHRA-approved weekly self-injectable medication. It mimics a naturally occurring hormone in the body called GLP-1 (glucagon-like peptide-1). GLP-1 plays a key role in appetite regulation by:</p>
+    "clinical-weight-management-consultation": {
+        title: "Understanding Clinical Weight Management: What to Expect at Your Consultation",
+        subject: "Weight Management",
+        description: `<p>Achieving sustainable weight loss can be challenging, especially when addressing weight management as a complex health journey rather than willpower alone. A structured, pharmacist-led consultation helps you explore safe, evidence-based approaches tailored to your individual health profile.</p>
+<h3>What happens during an assessment?</h3>
+<p>At West Chemist in Northampton, our pharmacist conducts a private, confidential review covering:</p>
 <ul>
-  <li>Slowing stomach emptying, which helps you feel full for longer.</li>
-  <li>Signaling the brain's satiety centers to reduce overall hunger and food cravings.</li>
-  <li>Improving insulin response to regulate blood sugar levels.</li>
+  <li>Your medical history, current medications, and health goals.</li>
+  <li>Accurate height, weight, and Body Mass Index (BMI) measurements.</li>
+  <li>Personalised nutrition, activity, and clinically appropriate support options where suitable.</li>
 </ul>
-<h3>PHARMACY efficacy</h3>
-<p>PHARMACY trials have shown that when combined with a reduced-calorie diet and increased physical activity, participants lost an average of 15% of their body weight over a 68-week period. This significant weight reduction can dramatically lower risks for type 2 diabetes, high blood pressure, and joint pain.</p>
-<h3>Are you a candidate?</h3>
-<p>Wegovy is typically recommended for adults with a Body Mass Index (BMI) of 30 or higher (obese), or 27 or higher (overweight) with at least one weight-related medical condition such as hypertension or high cholesterol. Visit our weight management service at West Chemist for a comprehensive assessment to discuss a tailored treatment plan.</p>`,
+<h3>Important clinical note</h3>
+<p>All treatment options are subject to clinical eligibility, suitability, and professional assessment. Booking a consultation does not guarantee that medication will be prescribed or supplied. Visit our <a href="/weight-loss">Weight Management Consultation page</a> to learn more or request a private appointment at our Northampton pharmacy.</p>`,
         images: ["https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=1200&q=80"],
         date: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000)
     },
     "ear-microsuction-vs-syringing": {
         title: "Ear Microsuction vs. Syringing: Why Microsuction is the Safer Choice",
         subject: "Pharmaceutical Ear Care",
-        description: `<p>Earwax (cerumen) is a natural substance that protects the ear canal. However, when it builds up and becomes impacted, it can cause hearing loss, discomfort, dizziness, and tinnitus. If you have a blockage, it's essential to clear it using a safe, PHARMACY method rather than resorting to cotton buds.</p>
+        description: `<p>Earwax (cerumen) is a natural substance that protects the ear canal. However, when it builds up and becomes impacted, it can cause hearing loss, discomfort, dizziness, and tinnitus. If you have a blockage, it's essential to clear it using a safe, clinical method rather than resorting to cotton buds.</p>
 <h3>What is traditional ear syringing?</h3>
 <p>Traditional ear syringing involves pumping water into the ear canal to flush out the wax. While it was standard practice for decades, it carries risks, including ear infections, eardrum perforation, and pushing the wax deeper if not done carefully.</p>
 <h3>Why microsuction is the gold standard</h3>
-<p>Microsuction is a modern, water-free alternative. During the procedure, our clinician uses a high-definition microscope or video otoscope to look directly inside your ear. A gentle, PHARMACY-grade suction device is then used to carefully lift and extract the wax.</p>
+<p>Microsuction is a modern, water-free alternative. During the procedure, our clinician uses a high-definition microscope or video otoscope to look directly inside your ear. A gentle, clinical-grade suction device is then used to carefully lift and extract the wax.</p>
 <h3>Benefits of microsuction:</h3>
 <ol>
   <li><strong>Water-free:</strong> Reduces the risk of ear infection and is suitable for individuals with previous eardrum perforations.</li>
@@ -166,7 +164,7 @@ export default function BlogDetail() {
             <div style={{ minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--t3)', fontFamily: 'inherit' }}>
                 <div style={{ textAlign: 'center' }}>
                     <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#4B2D71', marginBottom: '12px' }}>Loading article...</div>
-                    <p>Fetching PHARMACY information...</p>
+                    <p>Fetching clinical health information...</p>
                 </div>
             </div>
         );

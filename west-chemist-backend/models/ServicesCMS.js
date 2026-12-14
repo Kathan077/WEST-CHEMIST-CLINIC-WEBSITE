@@ -56,7 +56,7 @@ const ServicesCMSSchema = new mongoose.Schema(
       nhs: {
         eyebrow: {
           type: String,
-          default: 'Official NHS Healthcare Partner'
+          default: 'NHS Pharmacy Services Available'
         },
         title: {
           type: String,
@@ -64,11 +64,15 @@ const ServicesCMSSchema = new mongoose.Schema(
         },
         desc: {
           type: String,
-          default: 'Get convenient access to NHS-funded consultations and eligible treatments for selected common conditions through our Pharmacy First service. Our trained pharmacy team can assess your symptoms, provide professional advice and recommend appropriate treatment, helping you access care without always needing to see your GP.'
+          default: 'Get convenient access to NHS-funded consultations and eligible treatments for the seven NHS Pharmacy First clinical pathways, plus separate NHS pharmacy health checks and vaccinations.'
         },
         logo: {
           type: String,
           default: '/images/nhs-logo.svg'
+        },
+        showNhsLogo: {
+          type: Boolean,
+          default: false
         }
       },
       privateServices: {

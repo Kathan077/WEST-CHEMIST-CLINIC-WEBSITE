@@ -43,7 +43,7 @@ const getAvailableSlots = async (req, res) => {
  */
 const bookAppointment = async (req, res) => {
   try {
-    const { patientId, clinic, service, date, time } = req.body;
+    const { patientId, clinic, service, date, time, termsAccepted, termsVersion } = req.body;
     let verificationId = req.body.verificationId;
 
     // Validate inputs
@@ -51,6 +51,13 @@ const bookAppointment = async (req, res) => {
       return res.status(400).json({
         success: false,
         message: 'Patient ID, clinic, service, date, and time are required'
+      });
+    }
+
+    if (termsAccepted !== true) {
+      return res.status(400).json({
+        success: false,
+        message: 'Please read and agree to the Terms and Conditions and acknowledge the Privacy Policy before submitting.'
       });
     }
 
@@ -151,7 +158,7 @@ const bookAppointment = async (req, res) => {
       });
     }
 
-    // Create the appointment
+    // Create the appointment with explicit Terms/Privacy acceptance audit record
     const appointment = await Appointment.create({
       patientId,
       clinic,
@@ -159,7 +166,10 @@ const bookAppointment = async (req, res) => {
       date,
       time,
       verificationId,
-      status: initialStatus
+      status: initialStatus,
+      termsAccepted: true,
+      termsVersion: termsVersion ? String(termsVersion).trim() : 'v1.0-2026-12',
+      termsAcceptedAt: new Date()
     });
 
     // Send booking received email asynchronously
@@ -169,7 +179,7 @@ const bookAppointment = async (req, res) => {
 
     res.status(201).json({
       success: true,
-      message: 'Appointment successfully scheduled and confirmed!',
+      message: 'Appointment request received — awaiting pharmacy review and confirmation.',
       data: appointment
     });
   } catch (error) {
@@ -220,7 +230,7 @@ const cancelAppointment = async (req, res) => {
     const appointment = await Appointment.findById(req.params.id);
     
     if (!appointment) {
-      return res.status(444).json({
+      return res.status(404).json({
         success: false,
         message: 'Appointment not found'
       });

@@ -1,125 +1,59 @@
-'use client';
+import React from "react";
+import LegalDocumentPage from "@/components/legal/LegalDocumentPage";
 
-import { API_URL } from '@/config';
-import React, { useState, useEffect } from 'react';
-import '../legal.css';
-
-const FALLBACK_PRIVACY = {
-  title: 'Privacy Policy',
-  updatedAt: '2026-01-01',
-  sections: [
-    {
-      num: '1',
-      title: 'Who We Are',
-      content: `West Chemist Pharmacy (operated by Kalki Health Ltd) provides community and healthcare pharmacy services from our registered pharmacy premises in Northampton:
-• Northampton Pharmacy (Registered Premises): 4 Kingsley Park Terrace, Northampton, NN2 7HG (GPhC Reg No: 1035465)
-Superintendent Pharmacist: Viren Bhatia | Contact: kalkihealthltd@gmail.com | (01604) 713297`
-    },
-    {
-      num: '2',
-      title: 'Information We Collect',
-      content: `We collect only the basic information you submit when booking an appointment or contacting us:
-• Patient Details: Full name and UK mobile number.
-• Booking Preferences: Pharmacy service, preferred date, and time slot at our Northampton pharmacy.
-• Technical Data: Essential session cookies required for website navigation.
-Note: We do not collect online payments, and we do not request or store digital identity documents on this website.`
-    },
-    {
-      num: '3',
-      title: 'How Your Booking is Processed & Approved',
-      content: `• Provisional Request: When you book online, your submission is received as a provisional appointment request.
-• Admin Review & Approval: Your booking is reviewed by our pharmacy administrator or Superintendent Pharmacist in our secure admin portal.
-• Confirmation: The appointment is only officially confirmed once approved from the admin side.
-• Tracking: You can check the live approval status of your booking at any time using your mobile number on our Track Booking page.`
-    },
-    {
-      num: '4',
-      title: 'How We Use and Protect Your Data',
-      content: `• Pharmacy Care: To schedule your consultation and deliver safe healthcare services.
-• Confidentiality: Your details are kept strictly confidential and are never sold or shared with third parties for marketing.
-• In-Person Check-In: Basic identity verification is conducted verbally or in person at the pharmacy counter when you arrive.
-• NHS Continuity: Where required for healthcare safety, our pharmacists may share treatment records with your registered NHS GP.`
-    },
-    {
-      num: '5',
-      title: 'Your Rights & Inquiries',
-      content: `Under UK GDPR, you have the right to access, update, or request the removal of your booking records. To make an inquiry, contact us at:
-• Email: kalkihealthltd@gmail.com
-• Phone: (01604) 713297
-• Location: Northampton Pharmacy, 4 Kingsley Park Terrace, Northampton, NN2 7HG`
-    }
-  ]
+export const metadata = {
+  title: "Privacy Policy - West Chemist Northampton",
+  description:
+    "UK GDPR Privacy Policy and Data Protection Notice for West Chemist (Kalki Health Ltd), Northampton.",
 };
 
+const FALLBACK_PRIVACY_SECTIONS = [
+  {
+    num: "1",
+    title: "Who We Are & Data Controller",
+    content: `West Chemist (operated by Kalki Health Ltd) is a GPhC-registered community pharmacy at 4 Kingsley Park Terrace, Northampton, NN2 7HG (GPhC Reg No: 1035465). Superintendent Pharmacist: Viren Bhatia. Contact: kalkihealthltd@gmail.com | (01604) 713297.`,
+  },
+  {
+    num: "2",
+    title: "Information We Collect & Lawful Bases",
+    content: `We process personal and health-related data strictly for scheduling and delivering safe pharmacy care:
+• Contact & Booking Data (Name, UK phone number, requested service, preferred date and time, and Terms/Privacy acceptance timestamp & version): Processed under UK GDPR Article 6(1)(b) (steps prior to entering a healthcare service), Article 6(1)(e)/(c) (NHS statutory obligations), and Article 6(1)(f) (legitimate interests in managing appointments).
+• Special Category Health Data (clinical consultation details & service needs): Processed under UK GDPR Article 9(2)(h) (provision of health care or treatment by a registered health professional subject to professional confidentiality).
+• Identity Verification: We do not collect or store passport or driving licence uploads through this website. Where photo ID is required for a clinical service, verification takes place in person at the pharmacy counter.
+• Technical & Cookie Data: Strictly necessary session storage/cookies used for booking navigation. Optional analytics or preference cookies are only set with your explicit consent.`,
+  },
+  {
+    num: "3",
+    title: "How Your Appointment Request is Processed",
+    content: `• Provisional Request: Online submissions register a provisional appointment request.
+• Pharmacy Team Review: Bookings are reviewed by our pharmacy team or Superintendent Pharmacist before confirmation.
+• Confirmation & Tracking: Confirmation is sent only after approval, and you can check your live request status via Track Booking.`,
+  },
+  {
+    num: "4",
+    title: "Third-Party Data Processors & Security",
+    content: `We use secure, reputable infrastructure providers to host our website, database, and appointment notifications (encrypted via HTTPS/TLS in transit and access-controlled at rest). We never sell your personal data or share it with third parties for marketing. Where clinically appropriate and with appropriate safeguards, relevant treatment information may be shared with your NHS GP or NHS bodies.`,
+  },
+  {
+    num: "5",
+    title: "Data Retention",
+    content: `• Appointment booking logs are retained only for as long as necessary to administer your visit and meet regulatory audit requirements.
+• Clinical and NHS pharmacy records are retained in accordance with the NHS Records Management Code of Practice (typically 8 years for adult records, or until age 25/26 for children).`,
+  },
+  {
+    num: "6",
+    title: "Your UK GDPR Rights & Right to Complain to the ICO",
+    content: `Under UK GDPR, you have the right to request access to your personal data, rectification of inaccurate data, erasure (where applicable), restriction of processing, data portability, and to object to processing. To exercise your rights, contact kalkihealthltd@gmail.com or (01604) 713297.
+If you are unhappy with how we handle your data, you have the right to complain to the UK Information Commissioner's Office (ICO): https://ico.org.uk/make-a-complaint/ | Telephone: 0303 123 1113.`,
+  },
+];
+
 export default function PrivacyPolicyPage() {
-  const [data, setData] = useState(null);
-
-  useEffect(() => {
-    fetch(`${API_URL}/api/contents/privacy_policy`)
-      .then(res => res.json())
-      .then(resJson => {
-        if (resJson.success && resJson.data) {
-          setData(resJson.data);
-        }
-      })
-      .catch(err => console.error('Error fetching privacy policy:', err));
-  }, []);
-
-  // Parse raw text into simple sections if fetched from backend string
-  const parseRawContent = (rawText) => {
-    if (!rawText) return FALLBACK_PRIVACY.sections;
-    const lines = rawText.split('\n');
-    const sections = [];
-    let currentSec = null;
-
-    lines.forEach(line => {
-      const match = line.match(/^(\d+)\.\s+(.*)$/);
-      if (match) {
-        if (currentSec) sections.push(currentSec);
-        currentSec = {
-          num: match[1],
-          title: match[2].trim(),
-          content: ''
-        };
-      } else if (currentSec) {
-        currentSec.content += (currentSec.content ? '\n' : '') + line;
-      }
-    });
-    if (currentSec) sections.push(currentSec);
-
-    return sections.length > 0 ? sections : FALLBACK_PRIVACY.sections;
-  };
-
-  const sectionsToRender = data?.content ? parseRawContent(data.content) : FALLBACK_PRIVACY.sections;
-  const lastUpdated = data?.updatedAt
-    ? new Date(data.updatedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
-    : '1 January 2026';
-
   return (
-    <div className="legal_simple_wrap">
-      <article className="legal_simple_container">
-        <header className="legal_simple_header">
-          <h1 className="legal_simple_title">{data?.title || 'Privacy Policy'}</h1>
-          <div className="legal_simple_meta">
-            <span>Last updated: {lastUpdated}</span>
-            <span className="dot">•</span>
-            <span className="highlight">West Chemist (Kalki Health Ltd)</span>
-            <span className="dot">•</span>
-            <span>GPhC Reg No: 1035465</span>
-            <span className="dot">•</span>
-            <span>Northampton, UK</span>
-          </div>
-        </header>
-
-        <div className="legal_simple_body">
-          {sectionsToRender.map((sec, idx) => (
-            <section key={idx} className="legal_simple_section">
-              <h2>{sec.num}. {sec.title}</h2>
-              <p>{sec.content}</p>
-            </section>
-          ))}
-        </div>
-      </article>
-    </div>
+    <LegalDocumentPage
+      contentKey="privacy_policy"
+      fallbackTitle="Privacy Policy & Data Protection Notice"
+      fallbackSections={FALLBACK_PRIVACY_SECTIONS}
+    />
   );
 }

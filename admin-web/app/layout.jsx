@@ -1,3 +1,5 @@
+import AdminFetchGuard from '@/components/AdminFetchGuard';
+
 export const metadata = {
   title: 'West Chemist - Admin Portal',
   description: 'West Chemist Administrative Dashboard',
@@ -18,6 +20,7 @@ export default function AdminLayout({ children }) {
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />
       </head>
       <body style={{ margin: 0, padding: 0 }}>
+        <AdminFetchGuard />
         {children}
       </body>
     </html>

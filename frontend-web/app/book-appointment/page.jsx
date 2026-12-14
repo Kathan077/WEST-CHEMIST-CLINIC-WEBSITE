@@ -16,7 +16,7 @@ const SERVICES = [
         group: "Private Services",
         items: [
             "Period Delay Service",
-            "Weight Loss Management",
+            "Weight Management Consultation",
             "Ear Wax Removal",
             "Cryotherapy",
             "Travel Clinic"
@@ -35,7 +35,7 @@ const SERVICES = [
         ]
     },
     {
-        group: "NHS Services — PHARMACY",
+        group: "NHS Services — Clinical",
         items: [
             "Blood Pressure Testing",
             "Contraception Service",
@@ -54,7 +54,7 @@ const SERVICES = [
         ]
     },
     {
-        group: "Travel Clinic — Vaccines & Tablets",
+        group: "Travel Clinic — Consultations & Vaccines",
         items: [
             "Chikungunya",
             "Cholera",
@@ -70,7 +70,7 @@ const SERVICES = [
             "Tick-Borne Encephalitis",
             "Typhoid",
             "Yellow Fever",
-            "Malaria Tablets"
+            "Malaria Prevention Consultation"
         ]
     }
 ];
@@ -144,18 +144,15 @@ function BookingPageInner() {
 
     // ── Always initialize with defaults (prevents SSR/client hydration mismatch) ──
     const [step, setStep] = useState(1);
-    const [formData, setFormData] = useState({ fullName: '', mobile: '', clinic: 'West Chemist — Northampton Branch', service: '', idType: '', fileUploaded: null, date: '', time: '', preferredTime: '' });
-    const [isScanning, setIsScanning] = useState(false);
-    const [verifyComplete, setVerifyComplete] = useState(false);
-    const [checks, setChecks] = useState({ mrz: 'pending', blur: 'pending', tampering: 'pending', readable: 'pending' });
+    const [formData, setFormData] = useState({ fullName: '', mobile: '', clinic: 'West Chemist — Northampton Branch', service: '', date: '', time: '', preferredTime: '' });
     const [showSummaryPage, setShowSummaryPage] = useState(false);
     const [rejectedMsg, setRejectedMsg] = useState(false);
+    const [termsAccepted, setTermsAccepted] = useState(false);
+    const TERMS_VERSION = 'v1.0-2026-12';
 
     // Dynamic State for Full-Stack Integration
     const [patientId, setPatientId] = useState('');
     const [verificationId, setVerificationId] = useState('');
-    const [verificationState, setVerificationState] = useState('none');
-    const [selectedFile, setSelectedFile] = useState(null);
     const [availableSlots, setAvailableSlots] = useState([]);
     const [loading, setLoading] = useState(false);
     const [apiError, setApiError] = useState('');
@@ -216,8 +213,11 @@ function BookingPageInner() {
         const preService = searchParams.get('service');
         if (preService) {
             // Coming from a service detail page — clear stale session so pre-fill wins
+            const normalizedService = /^(weight\s*loss\s*(clinic|management|service)|wegovy|mounjaro|ozempic|saxenda)$/i.test(preService.trim())
+                ? 'Weight Management Consultation'
+                : preService;
             clearSession();
-            setFormData(prev => ({ ...prev, service: preService }));
+            setFormData(prev => ({ ...prev, service: normalizedService }));
             return;
         }
         // Restore saved session (client-only, avoids hydration mismatch)
@@ -229,23 +229,14 @@ function BookingPageInner() {
                 if (s.formData) setFormData(s.formData);
                 if (s.patientId) setPatientId(s.patientId);
                 if (s.verificationId) setVerificationId(s.verificationId);
-                if (s.verificationState) setVerificationState(s.verificationState);
-                if (s.verifyComplete) setVerifyComplete(s.verifyComplete);
             }
         } catch { }
     }, []); // runs once on client mount only
 
     // ── Persist session on every meaningful state change ──
     useEffect(() => {
-        saveSession({ step, formData, patientId, verificationId, verificationState, verifyComplete });
-    }, [step, formData, patientId, verificationId, verificationState, verifyComplete]);
-
-    // Simulated terminal scrolling console logs for Step 2 Scanning
-    const [terminalLogs, setTerminalLogs] = useState([]);
-
-    const pushLog = (msg) => {
-        setTerminalLogs(prev => [...prev, `[${new Date().toLocaleTimeString()}] ${msg}`].slice(-6));
-    };
+        saveSession({ step, formData, patientId, verificationId });
+    }, [step, formData, patientId, verificationId]);
 
     // Calendar Helpers
     const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -347,119 +338,7 @@ function BookingPageInner() {
         }
     };
 
-    // STEP 2 Action: ID File Attachment Selection
-    const handleFileChange = (e) => {
-        const file = e.target.files[0];
-        if (file) {
-            setSelectedFile(file);
-            set('fileUploaded', file.name);
-        }
-    };
-
-    // STEP 2 Action: Run Scanning Simulation & Backend Verification
-    const startVerification = async () => {
-        setIsScanning(true);
-        setVerifyComplete(false);
-        setChecks({ mrz: 'pending', blur: 'pending', tampering: 'pending', readable: 'pending' });
-        setTerminalLogs([]);
-        setApiError('');
-
-        // Check if file name indicates a fake document
-        const fileName = formData.fileUploaded || '';
-        const isFake = /fake|dummy|test|sample|fail/i.test(fileName);
-
-        // Push initial high-tech boot logs
-        setTimeout(() => pushLog("Initializing verification scanner GPhC-v4.2..."), 100);
-        setTimeout(() => pushLog("Mounting visual extraction engines..."), 300);
-
-        // Start frontend scanning visual flow (matching beautiful timer animations)
-        const seq = isFake ? [
-            [600, () => {
-                setChecks(p => ({ ...p, mrz: 'processing' }));
-                pushLog("MRZ scanning: reading passport barcode bands...");
-            }],
-            [1800, () => {
-                setChecks(p => ({ ...p, mrz: 'done', blur: 'processing' }));
-                pushLog("MRZ Extracted [SUCCESS]. Checking image blur coefficient...");
-            }],
-            [3100, () => {
-                setChecks(p => ({ ...p, blur: 'done', tampering: 'processing' }));
-                pushLog("Image clarity score: 99.1% [PASS]. Running tampering neural filters...");
-            }],
-            [4400, () => {
-                setChecks(p => ({ ...p, tampering: 'failed' }));
-                pushLog("[ALARM] Visual tampering detected in document overlays!");
-                pushLog("[ALARM] Font alignment discrepancy & watermark mismatch found.");
-                pushLog("[CRITICAL] COMPLIANCE BREACH: Spoofing attempt detected. Verification rejected!");
-                setApiError("SECURITY BREACH: Document tampering or fake UK Identity detected. GPhC compliance filter rejected this file.");
-                setIsScanning(false);
-            }]
-        ] : [
-            [600, () => {
-                setChecks(p => ({ ...p, mrz: 'processing' }));
-                pushLog("MRZ scanning: reading passport barcode bands...");
-            }],
-            [1800, () => {
-                setChecks(p => ({ ...p, mrz: 'done', blur: 'processing' }));
-                pushLog("MRZ Extracted [SUCCESS]. Checking image blur coefficient...");
-            }],
-            [3100, () => {
-                setChecks(p => ({ ...p, blur: 'done', tampering: 'processing' }));
-                pushLog("Image clarity score: 98.7% [PASS]. Running tampering neural filters...");
-            }],
-            [4400, () => {
-                setChecks(p => ({ ...p, tampering: 'done', readable: 'processing' }));
-                pushLog("No digital manipulation detected [PASS]. Parsing OCR text lines...");
-            }],
-            [5700, () => {
-                setChecks(p => ({ ...p, readable: 'done' }));
-                setVerifyComplete(true);
-                pushLog("Compliance validation successfully finalized. [APPROVED]");
-                setIsScanning(false);
-                // Automatically transition to Step 3 Scheduler after a delightful 1.2s delay for perfect UX
-                setTimeout(() => {
-                    setStep(3);
-                }, 1200);
-            }],
-        ];
-        seq.forEach(([t, fn]) => setTimeout(fn, t));
-
-        // Submit the uploaded ID to the Backend
-        try {
-            const uploadForm = new FormData();
-            uploadForm.append('patientId', patientId);
-            uploadForm.append('idType', formData.idType);
-            uploadForm.append('file', selectedFile || new File([""], "demo_id.jpg", { type: "image/jpeg" }));
-
-            const uploadResponse = await fetch(`${API_URL}/api/verifications/upload`, {
-                method: 'POST',
-                body: uploadForm
-            });
-
-            const uploadResult = await uploadResponse.json();
-
-            if (uploadResult.success) {
-                const vId = uploadResult.data._id;
-                setVerificationId(vId);
-
-                // Trigger compliance engine checks on backend
-                const processResponse = await fetch(`${API_URL}/api/verifications/${vId}/process`, {
-                    method: 'POST'
-                });
-                const processResult = await processResponse.json();
-                if (!processResult.success) {
-                    console.error('⚠️ Server security check execution failed.');
-                }
-            } else {
-                setApiError(uploadResult.message || 'File upload failed.');
-            }
-        } catch (err) {
-            console.warn('⚠️ West Chemist Backend is offline. Verification simulating in local Demo Mode.');
-            setVerificationId('demo_verification_id_456');
-        }
-    };
-
-    // STEP 3 Action: Fetch dynamic available slots when Clinic or Date changes
+    // STEP 2 Action: Fetch dynamic available slots when Clinic or Date changes
     useEffect(() => {
         if (formData.date && formData.clinic) {
             const fetchSlots = async () => {
@@ -490,6 +369,10 @@ function BookingPageInner() {
     // STEP 3 Action: Register Booking in MongoDB then immediately redirect to success page.
     // The /booking-success page handles its own live polling for status updates.
     const handleBookAppointment = async () => {
+        if (!termsAccepted) {
+            setModalMessage('Please read and agree to the Terms and Conditions and acknowledge the Privacy Policy before submitting.');
+            return;
+        }
         setLoading(true);
         setApiError('');
         try {
@@ -502,7 +385,9 @@ function BookingPageInner() {
                     service: formData.service,
                     date: formData.date,
                     time: formData.time,
-                    verificationId
+                    verificationId,
+                    termsAccepted: true,
+                    termsVersion: TERMS_VERSION
                 })
             });
 
@@ -528,13 +413,6 @@ function BookingPageInner() {
 
     const step1Valid = formData.fullName && validateUKMobile(formData.mobile) && formData.clinic && formData.service;
     const step3Valid = formData.date && formData.time;
-
-    const checkIcon = (state) => {
-        if (state === 'done') return <span className="chk done">✓</span>;
-        if (state === 'processing') return <span className="chk spin" />;
-        if (state === 'failed') return <span className="chk failed" style={{ background: '#ef4444', color: 'white', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '900' }}>✗</span>;
-        return <span className="chk idle" />;
-    };
 
     return (
         <>
@@ -632,7 +510,7 @@ function BookingPageInner() {
                                     <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                                     <polyline points="22 4 12 14.01 9 11.01" />
                                 </svg>
-                                NHS Accredited Services
+                                NHS Pharmacy Services Available
                             </div>
                         </div>
                     </aside>
@@ -667,17 +545,17 @@ function BookingPageInner() {
                         {step === 1 && (
                             <div className="bk_panel anim_in" key="s1">
                                 <div className="bk_panel_head">
-                                    <h1 className="bk_title">Patient Profile Registration</h1>
-                                    <p className="bk_desc">Please provide your details below to map your security record and pharmacy request.</p>
+                                    <h1 className="bk_title">Patient Details & Service</h1>
+                                    <p className="bk_desc">Please provide your contact details and select your required service to request an appointment at our Northampton pharmacy.</p>
                                 </div>
 
                                 <div className="bk_form">
-                                    <div className="bk_form_divider">Personal Credentials</div>
+                                    <div className="bk_form_divider">Personal Details</div>
 
                                     <div className="bk_field bk_full">
                                         <label className="bk_label">Patient Full Name</label>
                                         <div className="bk_field_icon_wrapper">
-                                            <input className="bk_input" type="text" name="fullName" placeholder="e.g. Dr. John Watson" value={formData.fullName} onChange={handle} />
+                                            <input className="bk_input" type="text" name="fullName" placeholder="e.g. John Smith" value={formData.fullName} onChange={handle} />
                                             <span className="bk_input_icon">
                                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                                                     <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
@@ -690,7 +568,7 @@ function BookingPageInner() {
                                     <div className="bk_field">
                                         <label className="bk_label">UK Phone Number</label>
                                         <div className="bk_field_icon_wrapper" style={{ borderColor: formData.mobile && !validateUKMobile(formData.mobile) ? '#ef4444' : undefined }}>
-                                            <input className="bk_input" type="tel" name="mobile" placeholder="e.g. 07123 456789 or 020 7946 0192" value={formData.mobile} onChange={handle} />
+                                            <input className="bk_input" type="tel" name="mobile" placeholder="e.g. 07123 456789 or 01604 713297" value={formData.mobile} onChange={handle} />
                                             <span className="bk_input_icon" style={{ color: formData.mobile && !validateUKMobile(formData.mobile) ? '#ef4444' : undefined }}>
                                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                                                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
@@ -702,7 +580,7 @@ function BookingPageInner() {
                                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                                                     <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
                                                 </svg>
-                                                Enter a valid UK phone number (e.g. 07123 456789 or 020 7946 0192)
+                                                Enter a valid UK phone number (e.g. 07123 456789 or 01604 713297)
                                             </span>
                                         )}
                                     </div>
@@ -976,10 +854,45 @@ function BookingPageInner() {
                                                         lineHeight: '1.45'
                                                     }}>
                                                         <div style={{ fontWeight: '700', color: 'var(--teal)', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '4px', fontSize: '0.85rem' }}>
-                                                            <span>📋</span> Provisional Request & Admin Confirmation Notice
+                                                            <span>📋</span> Provisional Appointment Request &amp; Clinical Notice
                                                         </div>
-                                                        Submitting this booking registers a provisional appointment request. Your booking is officially confirmed once audited and approved by our Superintendent Pharmacist via our clinic admin portal. Please present valid photo ID for in-person verification on arrival.
+                                                        Submitting this form sends a provisional appointment request. Your appointment is confirmed only once reviewed and approved by our pharmacy team. All treatment options are subject to clinical eligibility, suitability, and professional assessment; booking a consultation does not guarantee that medication will be prescribed or supplied. Where required for a clinical service, identity verification takes place in person when you arrive at our Northampton pharmacy.
                                                     </div>
+
+                                                    {/* Mandatory unticked Terms & Privacy acceptance checkbox */}
+                                                    <label
+                                                        style={{
+                                                            display: 'flex',
+                                                            alignItems: 'flex-start',
+                                                            gap: '10px',
+                                                            marginBottom: '18px',
+                                                            padding: '12px 14px',
+                                                            borderRadius: '10px',
+                                                            background: '#f8fafc',
+                                                            border: '1px solid #cbd5e1',
+                                                            cursor: 'pointer',
+                                                            fontSize: '0.85rem',
+                                                            lineHeight: '1.5',
+                                                            color: '#334155'
+                                                        }}
+                                                    >
+                                                        <input
+                                                            type="checkbox"
+                                                            checked={termsAccepted}
+                                                            onChange={(e) => setTermsAccepted(e.target.checked)}
+                                                            style={{ marginTop: '3px', width: '17px', height: '17px', accentColor: '#4b2d71', cursor: 'pointer', flexShrink: 0 }}
+                                                        />
+                                                        <span>
+                                                            I have read and agree to the{' '}
+                                                            <a href="/terms-and-conditions" target="_blank" rel="noopener noreferrer" style={{ color: '#4b2d71', fontWeight: 700, textDecoration: 'underline' }}>
+                                                                Terms and Conditions
+                                                            </a>{' '}
+                                                            and acknowledge the{' '}
+                                                            <a href="/privacy" target="_blank" rel="noopener noreferrer" style={{ color: '#008473', fontWeight: 700, textDecoration: 'underline' }}>
+                                                                Privacy Policy
+                                                            </a>.
+                                                        </span>
+                                                    </label>
 
                                                     <div className="bk_summary_actions">
                                                         <button
@@ -990,12 +903,12 @@ function BookingPageInner() {
                                                             Edit Date/Time
                                                         </button>
                                                         <button
-                                                            className="bk_btn_serv_next active anim_in"
-                                                            disabled={loading}
+                                                            className={`bk_btn_serv_next ${termsAccepted ? 'active' : ''} anim_in`}
+                                                            disabled={loading || !termsAccepted}
                                                             onClick={handleBookAppointment}
-                                                            style={{ flex: 2, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px' }}
+                                                            style={{ flex: 2, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', opacity: termsAccepted ? 1 : 0.55, cursor: termsAccepted ? 'pointer' : 'not-allowed' }}
                                                         >
-                                                            {loading ? 'Securing Slot...' : 'Book PHARMACY Appointment'}
+                                                            {loading ? 'Submitting Request...' : 'Submit Appointment Request'}
                                                             <svg className="bk_btn_arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
                                                                 <line x1="5" y1="12" x2="19" y2="12"></line>
                                                                 <polyline points="12 5 19 12 12 19"></polyline>

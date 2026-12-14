@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { API_URL, getImageUrl } from '@/config';
@@ -6,12 +6,12 @@ import './ServicesList.css';
 
 const defaultCoreServices = [
     {
-        title: "Weight Loss Clinic",
+        title: "Weight Management Clinic",
         tag: "Specialised Clinic",
         img: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80",
-        desc: "PHARMACYly proven medical weight loss programs including Wegovy and Mounjaro, with full PHARMACY support.",
+        desc: "Private, pharmacist-led weight management consultations including clinical BMI assessment, lifestyle advice, and ongoing support.",
         color: "var(--primary)",
-        link: "/services/wegovy"
+        link: "/weight-loss"
     },
     {
         title: "Ear Microsuction",

@@ -1,4 +1,4 @@
-﻿const mongoose = require('mongoose');
+const mongoose = require('mongoose');
 
 const AppointmentSchema = new mongoose.Schema(
   {
@@ -60,6 +60,18 @@ const AppointmentSchema = new mongoose.Schema(
     isRescheduleNeeded: {
       type: Boolean,
       default: false
+    },
+    termsAccepted: {
+      type: Boolean,
+      default: false
+    },
+    termsVersion: {
+      type: String,
+      trim: true,
+      default: ''
+    },
+    termsAcceptedAt: {
+      type: Date
     }
   },
   {

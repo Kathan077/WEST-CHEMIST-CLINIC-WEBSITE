@@ -1,16 +1,18 @@
 import React from 'react';
 import ServicesContent from './ServicesContent';
 import { API_URL } from '@/config';
+import { fetchWithTimeout } from '@/lib/fetchWithTimeout';
 
 export const metadata = {
-    title: 'Pharmacy Services - West Chemist',
-    description: 'Explore our NHS Pharmacy First, private clinical treatments, and travel health services at West Chemist.',
+    title: 'NHS Pharmacy First & Private Services Northampton - West Chemist',
+    description: 'Explore NHS Pharmacy First, blood pressure checks, ear wax removal, private blood tests, and travel clinic services at West Chemist Northampton.',
+    keywords: 'NHS Pharmacy First Northampton, ear wax removal Northampton, private blood tests Northampton, pharmacy Northampton',
 };
 
 export default async function ServicesPage() {
     let initialCMS = null;
     try {
-        const res = await fetch(`${API_URL}/api/services-cms`, { cache: 'no-store' });
+        const res = await fetchWithTimeout(`${API_URL}/api/services-cms`, { cache: 'no-store' }, 5000);
         const json = await res.json();
         if (json.success && json.data) {
             initialCMS = json.data;

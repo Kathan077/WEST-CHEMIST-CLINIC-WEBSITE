@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const { requireAdminAuth } = require('../middleware/authMiddleware');
 const {
   getServicesCMS,
   updateServicesCMS
@@ -8,7 +9,7 @@ const {
 // Public route to get Services CMS data
 router.get('/', getServicesCMS);
 
-// Route to update Services CMS data
-router.put('/', updateServicesCMS);
+// Admin route to update Services CMS data (Protected by Admin JWT)
+router.put('/', requireAdminAuth, updateServicesCMS);
 
 module.exports = router;

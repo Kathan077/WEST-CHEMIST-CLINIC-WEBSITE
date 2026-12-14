@@ -5,76 +5,54 @@ import Link from 'next/link';
 import { API_URL, getImageUrl } from '@/config';
 import './WeightLoss.css';
 
+const COMPLIANCE_DISCLAIMER =
+    'All treatment options are subject to clinical eligibility, suitability and professional assessment. Booking a consultation does not guarantee that medication will be prescribed or supplied.';
+
 const DEFAULT_FAQS = [
     {
-        question: "How do Mounjaro and Wegovy differ?",
-        answer: "Wegovy (semaglutide) acts as a GLP-1 receptor agonist, mimicking the body's natural satiety hormone to regulate appetite. Mounjaro (tirzepatide) is a dual GIP and GLP-1 receptor agonist, targeting two metabolic pathways. PHARMACY studies show Mounjaro generally yields slightly higher average weight reduction, but both are exceptionally effective options."
+        question: "What happens during a weight management consultation?",
+        answer: "You will have a private, face-to-face consultation in our Northampton consultation room. Our GPhC-registered pharmacist will review your medical history and current medications, conduct clinical measurements where appropriate, and provide individualised weight management advice."
     },
     {
-        question: "Do I need a GP referral to start the Weight Loss program?",
-        answer: "No GP referral is required. Our GPhC-registered PHARMACY pharmacists perform full PHARMACY assessments, prescribe, and dispense the appropriate medication directly within our pharmacy as part of our private weight management service."
+        question: "Does booking a consultation guarantee prescription medication?",
+        answer: "No. All treatment options are subject to clinical eligibility, suitability and professional assessment. Booking a consultation does not guarantee that medication will be prescribed or supplied."
     },
     {
-        question: "Who is eligible for the Weight Loss injections?",
-        answer: "Generally, individuals with a BMI (Body Mass Index) of 30 or above are eligible. Alternatively, individuals with a BMI of 27 or above who have weight-related health conditions (such as high blood pressure, type 2 diabetes, or high cholesterol) may also qualify after a PHARMACY consultation."
+        question: "Who is eligible for clinical weight management support?",
+        answer: "Eligibility depends on your individual health profile, clinical measurements, and medical history. Our pharmacist assesses suitability during your private consultation in line with UK clinical guidance."
     },
     {
-        question: "What are the common side effects of these treatments?",
-        answer: "Most side effects are mild to moderate and occur during the initial dosage titration phases. They commonly include nausea, diarrhea, vomiting, constipation, and mild stomach discomfort. Our pharmacists provide detailed advice and custom plans to manage and minimize these side effects."
-    },
-    {
-        question: "How are the injections administered and what is the schedule?",
-        answer: "Both Wegovy and Mounjaro are administered as a simple once-weekly subcutaneous injection using pre-filled pens (usually in the abdomen, thigh, or upper arm). You will be fully trained on how to self-administer safely. The dosage starts low and is gradually increased monthly to allow your body to adjust."
+        question: "Why don't you list specific weight loss medicines online?",
+        answer: "In line with UK MHRA, ASA, and GPhC rules, we do not advertise prescription-only medicines to the public. Your pharmacist will discuss clinically appropriate options with you privately during your consultation if suitable."
     }
 ];
 
 const DEFAULT_ROWS = [
     {
-        parameter: "Active Ingredient",
-        col1: "Tirzepatide",
-        col2: "Semaglutide",
+        parameter: "Clinical Assessment",
+        col1: "Comprehensive clinical assessment (including BMI, blood pressure & health screening where appropriate)",
+        col2: "Ongoing weight, BMI & safety monitoring reviews",
         badge1: "",
         badge2: ""
     },
     {
-        parameter: "Drug Class / Mechanism",
-        col1: "Dual GIP & GLP-1 Receptor Agonist",
-        col2: "GLP-1 Receptor Agonist",
+        parameter: "Medical History Review",
+        col1: "Review of medical history, current medication & clinical eligibility",
+        col2: "Regular suitability & progress checks at follow-up",
         badge1: "",
         badge2: ""
     },
     {
-        parameter: "Administration",
-        col1: "Once-weekly injection",
-        col2: "Once-weekly injection",
-        badge1: "",
-        badge2: ""
-    },
-    {
-        parameter: "Average Weight Loss Efficacy",
-        col1: "Up to 20.9%",
-        col2: "Up to 15%",
+        parameter: "Individualised Advice",
+        col1: "Individualised weight management, lifestyle, dietary & nutritional guidance",
+        col2: "Sustainable habit & ongoing nutrition coaching",
         badge1: "accent",
         badge2: "purple"
     },
     {
-        parameter: "Starting Dose",
-        col1: "2.5 mg weekly for 4 weeks",
-        col2: "0.25 mg weekly for 4 weeks",
-        badge1: "",
-        badge2: ""
-    },
-    {
-        parameter: "Maintenance Doses",
-        col1: "5mg, 7.5mg, 10mg, 12.5mg, 15mg weekly",
-        col2: "2.4 mg weekly",
-        badge1: "",
-        badge2: ""
-    },
-    {
-        parameter: "Eligibility (BMI)",
-        col1: "BMI ≥ 30, or ≥ 27 with complications",
-        col2: "BMI ≥ 30, or ≥ 27 with complications",
+        parameter: "Treatment Discussion",
+        col1: "Discussion of clinically appropriate treatment options, where eligible",
+        col2: "Ongoing pharmacist monitoring & safety support",
         badge1: "",
         badge2: ""
     }
@@ -83,23 +61,23 @@ const DEFAULT_ROWS = [
 const DEFAULT_STEPS = [
     {
         stepNumber: "1",
-        title: "Book Appointment",
-        desc: "Book a private consultation slot with our qualified pharmacist online."
+        title: "Request Consultation",
+        desc: "Book a private in-person consultation slot at our Northampton pharmacy."
     },
     {
         stepNumber: "2",
-        title: "PHARMACY Review",
-        desc: "Complete an in-person weight, BMI assessment, and medical history review."
+        title: "Clinical Assessment",
+        desc: "Comprehensive clinical assessment including medical history, current medication review, and BMI screening."
     },
     {
         stepNumber: "3",
-        title: "Prescribe & Dispense",
-        desc: "If suitable, our pharmacist issues your prescription and dispenses the medication immediately."
+        title: "Individualised Plan",
+        desc: "Receive personalised lifestyle, nutritional guidance, and discussion of clinically appropriate options where eligible."
     },
     {
         stepNumber: "4",
-        title: "Ongoing Reviews",
-        desc: "Monthly follow-ups to track weight loss, manage dosage increases, and side effects."
+        title: "Ongoing Monitoring",
+        desc: "Regular progress reviews and safety support with our GPhC-registered pharmacist."
     }
 ];
 
@@ -110,35 +88,35 @@ export default function WeightLossContent({ initialCMS }) {
 
     const buildInitialCMS = (data) => ({
         hero: {
-            tag: data?.hero?.tag ?? 'Pharmacy Service',
-            title: data?.hero?.title ?? 'PHARMACYly Supervised',
-            highlight: data?.hero?.highlight ?? 'Weight Loss Program',
-            desc: data?.hero?.desc ?? 'Achieve safe, sustainable weight reduction with next-generation medical treatments under professional PHARMACY supervision. We offer tailored Wegovy and Mounjaro programs designed for your biology.',
-            btn1Text: data?.hero?.btn1Text ?? 'Book Private Consultation',
-            btn1Url: data?.hero?.btn1Url ?? '/book-appointment?service=Weight%20Loss%20Clinic',
-            btn2Text: data?.hero?.btn2Text ?? 'Compare Treatments',
+            tag: data?.hero?.tag ?? 'Private Weight Management Clinic',
+            title: data?.hero?.title ?? 'Professional support for your',
+            highlight: data?.hero?.highlight ?? 'weight management journey',
+            desc: data?.hero?.desc ?? 'Achieving sustainable weight management can be challenging, and safe, long-term progress requires proper medical oversight. At West Chemist, our weight management clinic offers private, pharmacist-led consultations focused on your overall health, lifestyle, and clinical suitability.',
+            btn1Text: data?.hero?.btn1Text ?? 'Book a Weight Management Consultation',
+            btn1Url: data?.hero?.btn1Url ?? '/book-appointment?service=Weight%20Management%20Consultation',
+            btn2Text: data?.hero?.btn2Text ?? 'What Your Consultation Includes',
             btn2Url: data?.hero?.btn2Url ?? '#comparison'
         },
         treatmentsHeader: {
-            subtitle: data?.treatmentsHeader?.subtitle ?? 'PHARMACY Treatments',
-            title: data?.treatmentsHeader?.title ?? 'Our Weight Management Options',
-            desc: data?.treatmentsHeader?.desc ?? 'We provide MHRA-approved medications and comprehensive health coaching to support your metabolic health journey.'
+            subtitle: data?.treatmentsHeader?.subtitle ?? 'Private Weight Management Clinic',
+            title: data?.treatmentsHeader?.title ?? 'What Your Consultation Includes',
+            desc: data?.treatmentsHeader?.desc ?? 'Every patient begins with a private face-to-face consultation at our Northampton pharmacy, focused on clinical assessment, individualised lifestyle guidance, and safe ongoing monitoring.'
         },
         comparisonTable: {
-            subtitle: data?.comparisonTable?.subtitle ?? 'Head to Head',
-            title: data?.comparisonTable?.title ?? 'Mounjaro vs Wegovy Comparison',
-            desc: data?.comparisonTable?.desc ?? 'Compare the features, mechanism, and efficacy of the leading medical weight management treatments.',
-            col1Name: data?.comparisonTable?.col1Name ?? 'Parameter',
-            col2Name: data?.comparisonTable?.col2Name ?? 'Mounjaro® (Tirzepatide)',
-            col3Name: data?.comparisonTable?.col3Name ?? 'Wegovy® (Semaglutide)',
+            subtitle: data?.comparisonTable?.subtitle ?? 'Consultation Overview',
+            title: data?.comparisonTable?.title ?? 'What Your Consultation Includes',
+            desc: data?.comparisonTable?.desc ?? 'Understand how our pharmacist-led consultation covers clinical assessment, medical history review, nutritional guidance, and ongoing monitoring.',
+            col1Name: data?.comparisonTable?.col1Name ?? 'Focus Area',
+            col2Name: data?.comparisonTable?.col2Name ?? 'Initial Consultation',
+            col3Name: data?.comparisonTable?.col3Name ?? 'Ongoing Support',
             rows: Array.isArray(data?.comparisonTable?.rows) && data.comparisonTable.rows.length > 0
                 ? data.comparisonTable.rows
                 : DEFAULT_ROWS
         },
         howItWorks: {
             subtitle: data?.howItWorks?.subtitle ?? 'Your Journey',
-            title: data?.howItWorks?.title ?? 'How Our Weight Loss Program Works',
-            desc: data?.howItWorks?.desc ?? 'A simple, secure, and pharmacist-led process to help you get started safely.',
+            title: data?.howItWorks?.title ?? 'How Our Weight Management Clinic Works',
+            desc: data?.howItWorks?.desc ?? 'A safe, structured, and pharmacist-led consultation process at our Northampton pharmacy.',
             steps: Array.isArray(data?.howItWorks?.steps) && data.howItWorks.steps.length > 0
                 ? data.howItWorks.steps
                 : DEFAULT_STEPS
@@ -146,18 +124,18 @@ export default function WeightLossContent({ initialCMS }) {
         faqs: {
             subtitle: data?.faqs?.subtitle ?? 'Support',
             title: data?.faqs?.title ?? 'Frequently Asked Questions',
-            desc: data?.faqs?.desc ?? 'Find clear, direct answers about our private weight loss management services.',
+            desc: data?.faqs?.desc ?? 'Find clear, direct answers about our private weight management consultation service.',
             items: Array.isArray(data?.faqs?.items) && data.faqs.items.length > 0
                 ? data.faqs.items
                 : DEFAULT_FAQS
         },
         cta: {
-            eyebrow: data?.cta?.eyebrow ?? 'Start Today',
-            title: data?.cta?.title ?? 'Ready to Begin Your Weight Loss Journey?',
-            desc: data?.cta?.desc ?? 'Take control of your health. Book an in-person PHARMACY assessment today with our professional team.',
-            btnText: data?.cta?.btnText ?? 'Book Your Consultation Now',
-            btnUrl: data?.cta?.btnUrl ?? '/book-appointment?service=Weight%20Loss%20Clinic',
-            note: data?.cta?.note ?? 'Subject to PHARMACY suitability assessment. Patients must be aged 18 or over.'
+            eyebrow: data?.cta?.eyebrow ?? 'Important Information',
+            title: data?.cta?.title ?? 'Ready to Book a Weight Management Consultation?',
+            desc: data?.cta?.desc ?? 'Book a private, in-person clinical assessment with our GPhC-registered pharmacist at our Northampton pharmacy.',
+            btnText: data?.cta?.btnText ?? 'Book a Weight Management Consultation',
+            btnUrl: data?.cta?.btnUrl ?? '/book-appointment?service=Weight%20Management%20Consultation',
+            note: data?.cta?.note ?? COMPLIANCE_DISCLAIMER
         }
     });
 
@@ -210,7 +188,7 @@ export default function WeightLossContent({ initialCMS }) {
             }
         };
 
-        // Fetch Services Data
+        // Fetch Services Data — exclude named Prescription-Only Medicine product listings from public promotional cards
         const fetchServices = async () => {
             try {
                 const res = await fetch(`${API_URL}/api/services`);
@@ -221,24 +199,44 @@ export default function WeightLossContent({ initialCMS }) {
                         const cat = (s.cat || '').toLowerCase();
                         const parentCat = (s.parentCategory || '').toLowerCase();
                         const title = (s.title || '').toLowerCase();
-                        return (
+                        const isNamedPOM = (
                             slug === 'wegovy' ||
                             slug === 'mounjaro' ||
-                            cat.includes('weight') ||
-                            parentCat.includes('weight') ||
-                            title.includes('weight') ||
+                            slug === 'wegovy-pills' ||
                             title.includes('wegovy') ||
                             title.includes('mounjaro') ||
                             title.includes('ozempic') ||
-                            title.includes('saxenda') ||
-                            title.includes('slimming') ||
-                            slug.includes('weight') ||
-                            slug.includes('wegovy') ||
-                            slug.includes('mounjaro')
+                            title.includes('saxenda')
+                        );
+                        if (isNamedPOM) return false;
+                        return (
+                            cat.includes('weight') ||
+                            parentCat.includes('weight') ||
+                            title.includes('weight') ||
+                            slug.includes('weight')
                         );
                     });
 
-                    setServices(wlSrvs);
+                    if (wlSrvs.length > 0) {
+                        setServices(wlSrvs);
+                    } else {
+                        setServices([
+                            {
+                                _id: 'wl-consult-default',
+                                slug: 'weight-loss-management',
+                                cat: 'Weight Management Consultation',
+                                title: 'Private Weight Management Consultation',
+                                desc: 'A confidential face-to-face clinical assessment with our Northampton pharmacist covering BMI checks, health screening, lifestyle coaching, and tailored clinical options.',
+                                img: 'https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=600&q=80',
+                                features: [
+                                    'Private consultation room in Northampton',
+                                    'Clinical BMI & medical history review',
+                                    'Personalised nutrition & lifestyle support',
+                                    'Ongoing pharmacist monitoring & follow-up'
+                                ]
+                            }
+                        ]);
+                    }
                 }
             } catch (err) {
                 console.error("Error loading dynamic services in WeightLossContent:", err);
@@ -267,8 +265,8 @@ export default function WeightLossContent({ initialCMS }) {
                             {cms.hero.desc}
                         </p>
                         <div className="wl_hero_buttons">
-                            <Link href={cms.hero.btn1Url || "/book-appointment?service=Weight%20Loss%20Clinic"} className="wl_btn_primary">
-                                {cms.hero.btn1Text || 'Book Private Consultation'}
+                            <Link href={cms.hero.btn1Url || "/book-appointment?service=Weight%20Management%20Consultation"} className="wl_btn_primary">
+                                {cms.hero.btn1Text || 'Book a Weight Management Consultation'}
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                                     <line x1="5" y1="12" x2="19" y2="12"></line>
                                     <polyline points="12 5 19 12 12 19"></polyline>
@@ -279,6 +277,19 @@ export default function WeightLossContent({ initialCMS }) {
                                     {cms.hero.btn2Text}
                                 </a>
                             )}
+                        </div>
+                        <div style={{
+                            marginTop: '20px',
+                            padding: '12px 16px',
+                            background: 'rgba(255, 255, 255, 0.12)',
+                            borderLeft: '3px solid #67E8D8',
+                            borderRadius: '8px',
+                            fontSize: '0.88rem',
+                            lineHeight: 1.5,
+                            color: '#F8FAFC',
+                            maxWidth: '640px'
+                        }}>
+                            <strong>Important Information:</strong> {COMPLIANCE_DISCLAIMER}
                         </div>
                     </div>
                 </div>
@@ -347,9 +358,9 @@ export default function WeightLossContent({ initialCMS }) {
                         <table className="wl_comparison_table">
                             <thead>
                                 <tr>
-                                    <th>{cms.comparisonTable.col1Name || 'Parameter'}</th>
-                                    <th>{cms.comparisonTable.col2Name || 'Mounjaro® (Tirzepatide)'}</th>
-                                    <th>{cms.comparisonTable.col3Name || 'Wegovy® (Semaglutide)'}</th>
+                                    <th>{cms.comparisonTable.col1Name || 'Stage'}</th>
+                                    <th>{cms.comparisonTable.col2Name || 'Initial Consultation'}</th>
+                                    <th>{cms.comparisonTable.col3Name || 'Ongoing Support'}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -450,14 +461,18 @@ export default function WeightLossContent({ initialCMS }) {
                     <p className="wl_cta_desc">
                         {cms.cta.desc}
                     </p>
-                    <Link href={cms.cta.btnUrl || "/book-appointment?service=Weight%20Loss%20Clinic"} className="wl_cta_btn">
-                        {cms.cta.btnText || 'Book Your Consultation Now'}
+                    <Link href={cms.cta.btnUrl || "/book-appointment?service=Weight%20Management%20Consultation"} className="wl_cta_btn">
+                        {cms.cta.btnText || 'Book a Weight Management Consultation'}
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                             <line x1="5" y1="12" x2="19" y2="12"></line>
                             <polyline points="12 5 19 12 12 19"></polyline>
                         </svg>
                     </Link>
-                    {cms.cta.note && <p className="wl_cta_note">{cms.cta.note}</p>}
+                    <p className="wl_cta_note">
+                        {cms.cta.note && cms.cta.note.includes('does not guarantee')
+                            ? cms.cta.note
+                            : COMPLIANCE_DISCLAIMER}
+                    </p>
                 </div>
             </section>
         </div>

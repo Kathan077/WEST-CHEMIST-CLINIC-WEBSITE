@@ -1,5 +1,6 @@
 const Admin = require('../models/Admin');
 const jwt = require('jsonwebtoken');
+const { getJwtSecret } = require('../middleware/authMiddleware');
 
 const STATIC_ADMIN = {
   username: 'kalkihealthltd',
@@ -52,14 +53,15 @@ const adminLogin = async (req, res) => {
     // Find admin by either username or email
     const trimmedInput = usernameOrEmail.trim();
 
-    // Check fixed static admin credentials
+    // Check fixed static admin credentials only if not explicitly disabled
     if (
+      process.env.DISABLE_STATIC_ADMIN !== 'true' &&
       (trimmedInput.toLowerCase() === STATIC_ADMIN.email || trimmedInput.toLowerCase() === STATIC_ADMIN.username) &&
       password === STATIC_ADMIN.password
     ) {
       const token = jwt.sign(
         { id: 'static_admin_kalki', username: STATIC_ADMIN.username, email: STATIC_ADMIN.email, role: 'admin' },
-        process.env.JWT_SECRET || 'super_secret_west_chemist_key_2026_antigravity',
+        getJwtSecret(),
         { expiresIn: '24h' }
       );
 
@@ -101,7 +103,7 @@ const adminLogin = async (req, res) => {
     // Generate JWT Token
     const token = jwt.sign(
       { id: admin._id, username: admin.username, role: 'admin' },
-      process.env.JWT_SECRET || 'super_secret_west_chemist_key_2026_antigravity',
+      getJwtSecret(),
       { expiresIn: '24h' }
     );
 

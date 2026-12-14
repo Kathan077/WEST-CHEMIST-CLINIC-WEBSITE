@@ -12,32 +12,32 @@ const defaultServices = [
     cat: "Hormonal Health",
     parentCategory: "Private Services",
     img: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=600&q=80",
-    desc: "Plan your period safely for holidays, weddings, sports events, or other important occasions. Our pharmacist provides a confidential consultation to assess whether period delay medication is suitable for you.",
+    desc: "Plan your period safely for holidays, weddings, sports events, or other important occasions. Our pharmacist provides a confidential consultation to assess clinical suitability and discuss appropriate options.",
     duration: "15 Mins",
     features: [
-      "Confidential PHARMACY Consultation",
-      "Period Delay Medication Assessment",
+      "Confidential Clinical Consultation",
+      "Individual Suitability Assessment",
       "Convenient & Safe Cycle Planning",
       "Qualified Pharmacist Expert Guidance",
-      "Same-Day Collection Options"
+      "Clear Usage & Safety Advice"
     ],
     color: "#4B2D71",
     onHome: true
   },
   {
     slug: "weight-loss",
-    title: "Weight Loss Management Service",
+    title: "Weight Management Consultation",
     cat: "Weight Management",
     parentCategory: "Private Services",
     img: "https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=600&q=80",
-    desc: "Receive professional support to help you achieve your weight loss goals. We provide personalized advice, lifestyle guidance, and treatment options tailored to your individual needs.",
+    desc: "Private, pharmacist-led consultations focused on your overall health, lifestyle, and clinical suitability. All treatment options are subject to clinical eligibility and assessment.",
     duration: "30 Mins",
     features: [
-      "PHARMACY Weight Loss Consultation",
-      "Personalised Advice & Lifestyle Guidance",
-      "MHRA-Approved Treatment Options",
-      "Ongoing Weight & BMI Progress Tracking",
-      "Sustainable Healthy Management Plan"
+      "Comprehensive Clinical Assessment",
+      "Review of Medical History & Medication",
+      "Individualised Weight Management Advice",
+      "Discussion of Clinically Appropriate Options",
+      "Lifestyle & Ongoing Monitoring Support"
     ],
     color: "#008473",
     onHome: true
@@ -104,12 +104,12 @@ const defaultServices = [
     cat: "NHS Pharmacy First",
     parentCategory: "NHS Services (Pharmacy First)",
     img: "https://images.unsplash.com/photo-1559839734-2b71f1536783?w=600&q=80",
-    desc: "Professional assessment and treatment for children and young people with ear pain. Our pharmacists provide advice and, where appropriate, NHS treatment without needing a GP appointment.",
+    desc: "Professional assessment and advice for children and young people with ear pain. Our pharmacists evaluate symptoms and discuss appropriate NHS care where clinically indicated, without needing a GP appointment.",
     duration: "15 Mins",
     features: [
       "Otoscopic Middle Ear Examination",
-      "Pediatric-Focused PHARMACY Care Protocol",
-      "NHS Treatment or Antibiotics (if indicated)",
+      "Paediatric Clinical Care Protocol",
+      "Clinically Appropriate NHS Care (if indicated)",
       "Fully Funded NHS Pharmacy First Service",
       "No GP Appointment Required"
     ]
@@ -120,11 +120,11 @@ const defaultServices = [
     cat: "NHS Pharmacy First",
     parentCategory: "NHS Services (Pharmacy First)",
     img: "https://images.unsplash.com/photo-1584308919139-332c34f370d5?w=600&q=80",
-    desc: "Fast assessment and treatment for impetigo, a common contagious skin infection. Early treatment helps reduce symptoms and prevent the infection from spreading.",
+    desc: "Fast clinical assessment and guidance for impetigo, a common contagious skin infection. Early assessment helps manage symptoms and reduce the risk of spreading.",
     duration: "15 Mins",
     features: [
-      "PHARMACY Skin Diagnosis Assessment",
-      "Prescription Antibiotic Creams or Oral Therapy",
+      "Private Clinical Skin Assessment",
+      "Clinically Appropriate Treatment (if criteria met)",
       "Contagion & Spread Prevention Guidance",
       "Fully Funded NHS Pharmacy First Service",
       "Walk-In or Pre-Book Appointments"
@@ -136,12 +136,12 @@ const defaultServices = [
     cat: "NHS Pharmacy First",
     parentCategory: "NHS Services (Pharmacy First)",
     img: "https://images.unsplash.com/photo-1576091160550-217359f4bd08?w=600&q=80",
-    desc: "If an insect bite becomes red, swollen, painful, or infected, our pharmacists can assess your symptoms and provide suitable NHS treatment when appropriate.",
+    desc: "If an insect bite becomes red, swollen, painful, or infected, our pharmacists can assess your symptoms and discuss suitable NHS care where clinically appropriate.",
     duration: "15 Mins",
     features: [
-      "Bite Site PHARMACY Examination",
+      "Bite Site Clinical Examination",
       "Infection Severity Assessment",
-      "NHS Antibiotics or Topical Treatments",
+      "Clinically Appropriate NHS Care (if eligible)",
       "Fully Funded NHS Pharmacy First",
       "Red-Flag & Complication Guidance"
     ]
@@ -152,14 +152,14 @@ const defaultServices = [
     cat: "NHS Pharmacy First",
     parentCategory: "NHS Services (Pharmacy First)",
     img: "https://images.unsplash.com/photo-1584308919139-332c34f370d5?w=600&q=80",
-    desc: "Early assessment and treatment can help reduce the severity and duration of shingles. Visit us promptly if you notice a painful rash or blisters.",
+    desc: "Early clinical assessment can help evaluate shingles symptoms promptly and discuss appropriate NHS management options if criteria are met.",
     duration: "15 Mins",
     features: [
       "Rapid Rash & Blister Assessment",
-      "Prompt Antiviral Prescribing",
-      "Pain Management Solutions",
+      "Timely Assessment Within Clinical Window",
+      "Pain Management Advice",
       "Fully Funded NHS Pharmacy First",
-      "Neurology Complication Prevention Guidance"
+      "Complication & Safety-Netting Guidance"
     ]
   },
   {
@@ -168,12 +168,12 @@ const defaultServices = [
     cat: "NHS Pharmacy First",
     parentCategory: "NHS Services (Pharmacy First)",
     img: "https://images.unsplash.com/photo-1559839734-2b71f1536783?w=600&q=80",
-    desc: "Get relief from blocked nose, facial pain, headaches, and sinus pressure with expert advice and NHS treatment where PHARMACYly appropriate.",
+    desc: "Get advice and clinical assessment for blocked nose, facial pain, headaches, and sinus pressure, with NHS management options discussed where clinically appropriate.",
     duration: "15 Mins",
     features: [
       "Comprehensive Nasal & Sinus Assessment",
-      "Targeted Congestion Relief Solutions",
-      "Prescription Steroid Sprays or Antibiotics",
+      "Targeted Congestion Relief Advice",
+      "Clinically Appropriate Care (if eligible)",
       "Fully Funded NHS Pharmacy First",
       "Complication Awareness Education"
     ]
@@ -184,14 +184,14 @@ const defaultServices = [
     cat: "NHS Pharmacy First",
     parentCategory: "NHS Services (Pharmacy First)",
     img: "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=600&q=80",
-    desc: "Our pharmacy can assess sore throat symptoms, provide advice, and offer NHS treatment for eligible patients without the need for a GP appointment.",
-    duration: "15 Mins",
+    desc: "Our pharmacy can assess sore throat symptoms, provide self-care advice, and discuss appropriate NHS options for eligible patients without the need for a GP appointment.",
+    duration: "10 Mins",
     features: [
       "FeverPAIN Sore Throat Assessment",
-      "Rapid Point-of-Care Diagnostics",
-      "NHS Treatment/Antibiotics (if indicated)",
+      "Clinical Symptom Scoring",
+      "Clinically Appropriate Care (if indicated)",
       "Fully Funded NHS Pharmacy First",
-      "Symptom Management Counseling"
+      "Symptom Management Counselling"
     ]
   },
   {
@@ -200,12 +200,12 @@ const defaultServices = [
     cat: "NHS Pharmacy First",
     parentCategory: "NHS Services (Pharmacy First)",
     img: "https://images.unsplash.com/photo-1576091160550-217359f4bd08?w=600&q=80",
-    desc: "Confidential assessment and treatment for uncomplicated urinary tract infections in eligible patients, helping you get fast relief from symptoms.",
+    desc: "Confidential clinical assessment and guidance for uncomplicated urinary tract infection symptoms in eligible patients.",
     duration: "15 Mins",
     features: [
       "Confidential Symptom Evaluation",
-      "Targeted Prescription Antibiotics (if appropriate)",
-      "Rapid Pain & Burning Sensation Relief",
+      "Clinically Appropriate NHS Care (if eligible)",
+      "Symptom Relief & Hydration Guidance",
       "Fully Funded NHS Pharmacy First (Women aged 16-64)",
       "Urinary Tract Health Education"
     ]
@@ -754,21 +754,19 @@ const seedServicesAndPages = async () => {
         date: new Date(Date.now() - 24 * 60 * 60 * 1000) // 1 day ago
       },
       {
-        title: "The Science of Medical Weight Loss: Is Wegovy Right for You?",
-        subject: "Weight Loss",
-        slug: "science-of-medical-weight-loss-wegovy",
-        description: `<p>Achieving sustainable weight loss can be an uphill battle, especially when addressing obesity as a complex, biological condition rather than a simple failure of willpower. Over recent years, medical weight loss programs utilizing Wegovy (semaglutide) have emerged as highly effective, PHARMACYly-proven solutions.</p>
-<h3>How does Wegovy work?</h3>
-<p>Wegovy® is an FDA and MHRA-approved weekly self-injectable medication. It mimics a naturally occurring hormone in the body called GLP-1 (glucagon-like peptide-1). GLP-1 plays a key role in appetite regulation by:</p>
+        title: "Understanding Clinical Weight Management: What to Expect at Your Consultation",
+        subject: "Weight Management",
+        slug: "clinical-weight-management-consultation",
+        description: `<p>Achieving sustainable weight management can be challenging, and safe, long-term progress requires proper clinical oversight. At West Chemist in Northampton, our private weight management clinic offers confidential, pharmacist-led consultations tailored to your health profile.</p>
+<h3>What happens during your consultation?</h3>
+<p>During a face-to-face appointment, our GPhC-registered pharmacist will:</p>
 <ul>
-  <li>Slowing stomach emptying, which helps you feel full for longer.</li>
-  <li>Signaling the brain's satiety centers to reduce overall hunger and food cravings.</li>
-  <li>Improving insulin response to regulate blood sugar levels.</li>
+  <li>Carry out a comprehensive clinical assessment including BMI and health checks where appropriate.</li>
+  <li>Review your medical history and current medications.</li>
+  <li>Provide individualised nutritional, lifestyle, and clinically appropriate support advice.</li>
 </ul>
-<h3>PHARMACY efficacy</h3>
-<p>PHARMACY trials have shown that when combined with a reduced-calorie diet and increased physical activity, participants lost an average of 15% of their body weight over a 68-week period. This significant weight reduction can dramatically lower risks for type 2 diabetes, high blood pressure, and joint pain.</p>
-<h3>Are you a candidate?</h3>
-<p>Wegovy is typically recommended for adults with a Body Mass Index (BMI) of 30 or higher (obese), or 27 or higher (overweight) with at least one weight-related medical condition such as hypertension or high cholesterol. Visit our weight management clinic at West Chemist Clinic for a comprehensive assessment to discuss a tailored treatment plan.</p>`,
+<h3>Clinical eligibility notice</h3>
+<p>All treatment options are subject to clinical eligibility, suitability, and professional assessment. Booking a consultation does not guarantee that medication will be prescribed or supplied. Visit our <a href="/weight-loss">Private Weight Management Clinic</a> page for more information.</p>`,
         images: ["https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=800&q=80"],
         date: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000) // 2 days ago
       },

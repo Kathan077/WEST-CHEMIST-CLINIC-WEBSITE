@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const { requireAdminAuth } = require('../middleware/authMiddleware');
 const {
   getAboutItems,
   createAboutItem,
@@ -10,9 +11,9 @@ const {
 // Public endpoints
 router.get('/', getAboutItems);
 
-// Admin endpoints (Private/Admin - can be auth-protected, but keep it accessible matching other content updates)
-router.post('/', createAboutItem);
-router.put('/:id', updateAboutItem);
-router.delete('/:id', deleteAboutItem);
+// Admin endpoints (Protected by Admin JWT)
+router.post('/', requireAdminAuth, createAboutItem);
+router.put('/:id', requireAdminAuth, updateAboutItem);
+router.delete('/:id', requireAdminAuth, deleteAboutItem);
 
 module.exports = router;

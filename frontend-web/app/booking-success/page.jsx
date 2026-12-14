@@ -431,13 +431,13 @@ function BookingSuccessContent() {
         : 'Pending Date Selection';
 
     // Determine details based on status
-    let statusLabel = 'AWAITING AUDIT';
+    let statusLabel = 'REQUEST RECEIVED';
     let statusColor = '#d97706';
     let statusBg = 'rgba(217, 119, 6, 0.08)';
     let statusBorder = 'rgba(217, 119, 6, 0.2)';
     
-    let headingTitle = 'Awaiting Pharmacist Audit!';
-    let headingSubtitle = 'Your booking request has been securely registered. To comply with GPhC regulations, a Superintendent Pharmacist will verify your ID document shortly. You can track this booking below.';
+    let headingTitle = 'Appointment Request Received';
+    let headingSubtitle = 'Your provisional appointment request has been submitted. Our pharmacy team will review availability and confirm your booking shortly. If ID is required for your service, checks take place in person on arrival.';
     let iconGradient = 'linear-gradient(135deg, #d97706, #f59e0b)';
     let iconShadow = '0 10px 30px rgba(217, 119, 6, 0.35)';
     let topIcon = (
@@ -448,25 +448,25 @@ function BookingSuccessContent() {
         </svg>
     );
 
-    let complianceLabel = 'PENDING ';
+    let complianceLabel = 'AWAITING REVIEW';
     let complianceColor = '#d97706';
     let complianceBg = 'rgba(217, 119, 6, 0.08)';
     
     let checklistStep3Icon = <span style={{ fontSize: '0.8rem', fontWeight: 'bold' }}>●</span>;
     let checklistStep3Bg = '#f59e0b';
-    let checklistStep3Label = 'Pharmacist Signature & Confirmation';
-    let checklistStep3Sub = 'Superintendent Pharmacist review of secure credentials';
+    let checklistStep3Label = 'Pharmacy Review & Confirmation';
+    let checklistStep3Sub = 'Your slot is confirmed once approved by our Northampton pharmacy team';
 
     if (status === 'approved') {
-        statusLabel = 'APPROVED';
+        statusLabel = 'CONFIRMED';
         statusColor = '#0d9488';
         statusBg = 'rgba(13, 148, 136, 0.08)';
         statusBorder = 'rgba(13, 148, 136, 0.2)';
         
         headingTitle = 'Booking Confirmed!';
         headingSubtitle = adminNote 
-            ? `Your booking request has been audited and approved by our Superintendent Pharmacist: "${adminNote}"`
-            : 'Your booking request has been audited and approved by our Superintendent Pharmacist. Your slot is now secure.';
+            ? `Your appointment request has been reviewed and confirmed by our pharmacy team: "${adminNote}"`
+            : 'Your appointment request has been reviewed and confirmed by our pharmacy team. Please arrive 5 minutes early; any required ID check is completed in person.';
         iconGradient = 'linear-gradient(135deg, #0d9488, #0f766e)';
         iconShadow = '0 10px 30px rgba(13, 148, 136, 0.35)';
         topIcon = (
@@ -475,7 +475,7 @@ function BookingSuccessContent() {
             </svg>
         );
         
-        complianceLabel = 'PASS (NHS VERIFIED ID)';
+        complianceLabel = 'CONFIRMED';
         complianceColor = '#0d9488';
         complianceBg = 'rgba(13, 148, 136, 0.08)';
         
@@ -485,18 +485,18 @@ function BookingSuccessContent() {
             </svg>
         );
         checklistStep3Bg = '#10b981';
-        checklistStep3Label = 'Signature Audited & Approved';
-        checklistStep3Sub = 'Superintendent Pharmacist has signed off on your compliance logs';
+        checklistStep3Label = 'Appointment Confirmed';
+        checklistStep3Sub = 'Reviewed and approved by our Northampton pharmacy team';
     } else if (status === 'rejected') {
-        statusLabel = 'REJECTED';
+        statusLabel = 'DECLINED';
         statusColor = '#ef4444';
         statusBg = 'rgba(239, 68, 68, 0.08)';
         statusBorder = 'rgba(239, 68, 68, 0.2)';
         
-        headingTitle = 'Booking Rejected';
+        headingTitle = 'Booking Request Declined';
         headingSubtitle = adminNote 
-            ? `Your booking was rejected by the Superintendent Pharmacist during compliance audit: "${adminNote}"`
-            : 'Your booking was rejected by the Superintendent Pharmacist during compliance audit. Please check your credentials and try again.';
+            ? `Your appointment request could not be accommodated: "${adminNote}"`
+            : 'Your appointment request could not be accommodated for the selected time. Please choose another slot or call the pharmacy on (01604) 713297.';
         iconGradient = 'linear-gradient(135deg, #ef4444, #dc2626)';
         iconShadow = '0 10px 30px rgba(239, 68, 68, 0.35)';
         topIcon = (
@@ -506,7 +506,7 @@ function BookingSuccessContent() {
             </svg>
         );
         
-        complianceLabel = 'FAILED COMPLIANCE';
+        complianceLabel = 'NOT APPROVED';
         complianceColor = '#ef4444';
         complianceBg = 'rgba(239, 68, 68, 0.08)';
         
@@ -517,8 +517,8 @@ function BookingSuccessContent() {
             </svg>
         );
         checklistStep3Bg = '#ef4444';
-        checklistStep3Label = 'Audit Failed / Rejected';
-        checklistStep3Sub = adminNote || 'ID document rejected due to discrepancy';
+        checklistStep3Label = 'Request Declined';
+        checklistStep3Sub = adminNote || 'Please choose an alternative date/time or contact the pharmacy';
     } else if (status === 'cancelled') {
         statusLabel = 'CANCELLED';
         statusColor = '#64748b';
@@ -582,9 +582,9 @@ function BookingSuccessContent() {
     }
 
     const STEPS = [
-        { num: 1, label: 'Identify Patient' },
-        { num: 2, label: 'GPhC Security ID' },
-        { num: 3, label: 'Schedule Slot' }
+        { num: 1, label: 'Patient Details' },
+        { num: 2, label: 'Requested Slot' },
+        { num: 3, label: 'Pharmacy Review' }
     ];
 
     return (
@@ -621,8 +621,8 @@ function BookingSuccessContent() {
                                         <div className="bk_step_label">{s.label}</div>
                                         <div className="bk_step_sublabel">
                                             {s.num === 1 && "Patient Info"}
-                                            {s.num === 2 && "GPhC Compliance"}
-                                            {s.num === 3 && "Secure Slot"}
+                                            {s.num === 2 && "Date & Time"}
+                                            {s.num === 3 && "Approval Status"}
                                         </div>
                                     </div>
                                     {s.num < STEPS.length && <div className="bk_step_line" />}
@@ -657,7 +657,7 @@ function BookingSuccessContent() {
                                 <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                                 <polyline points="22 4 12 14.01 9 11.01" />
                             </svg>
-                            NHS Accredited Services
+                            NHS Pharmacy Services Available
                         </div>
                     </div>
                 </aside>
@@ -842,10 +842,10 @@ function BookingSuccessContent() {
                                     <div className="bk_ticket_divider" />
 
                                     <div className="bk_ticket_table">
-                                        <div className="bk_ticket_row"><span>Reserved Date</span><strong>{formattedDate}</strong></div>
-                                        <div className="bk_ticket_row"><span>Reserved Time</span><strong className="bk_ticket_time">{time}</strong></div>
+                                        <div className="bk_ticket_row"><span>Requested Date</span><strong>{formattedDate}</strong></div>
+                                        <div className="bk_ticket_row"><span>Requested Time</span><strong className="bk_ticket_time">{time}</strong></div>
                                         <div className="bk_ticket_row">
-                                            <span>GPhC Compliance</span>
+                                            <span>Booking Status</span>
                                             <strong style={{ display: 'flex', justifyContent: 'flex-end' }}>
                                                 <span className="bk_ticket_verified" style={{ color: complianceColor, background: complianceBg }}>
                                                     {complianceLabel}
@@ -861,9 +861,9 @@ function BookingSuccessContent() {
                                     </div>
                                 </div>
 
-                                {/* Verification Workflow Timeline */}
+                                {/* Appointment Status Timeline */}
                                 <div className="bk_success_checklist">
-                                    <h3 className="bk_checklist_title">GPhC Statutory Audit Checklist</h3>
+                                    <h3 className="bk_checklist_title">Appointment Request Status</h3>
                                     <div className="bk_checklist_wrapper">
                                         {/* Timeline connector line */}
                                         <div className="bk_checklist_line" style={{
@@ -878,8 +878,8 @@ function BookingSuccessContent() {
                                                     </svg>
                                                 </div>
                                                 <div className="bk_checklist_content">
-                                                    <div className="bk_checklist_headline">Secure Document Uploaded</div>
-                                                    <div className="bk_checklist_sub">Identity document linked to patient profile</div>
+                                                    <div className="bk_checklist_headline">Patient Details Recorded</div>
+                                                    <div className="bk_checklist_sub">No online ID upload required — checks occur in person if needed</div>
                                                 </div>
                                             </div>
 
@@ -890,8 +890,8 @@ function BookingSuccessContent() {
                                                     </svg>
                                                 </div>
                                                 <div className="bk_checklist_content">
-                                                    <div className="bk_checklist_headline">Compliance Pre-Screen</div>
-                                                    <div className="bk_checklist_sub">MRZ extraction and tampering checks completed</div>
+                                                    <div className="bk_checklist_headline">Appointment Request Received</div>
+                                                    <div className="bk_checklist_sub">Provisional slot logged for Northampton Pharmacy</div>
                                                 </div>
                                             </div>
 

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
@@ -222,38 +222,7 @@ const Navbar = () => {
 
                     <Link href="/" className="nav_link" onClick={handleLinkClick}>Home</Link>
                     <Link href="/about" className="nav_link" onClick={handleLinkClick}>About Us</Link>
-                    <div className={`nav_dropdown_container ${dropdownForceClose ? 'force_close' : ''} ${mobileDropdowns.weightLoss ? 'mobile_open' : ''}`}>
-                        <Link href="/weight-loss" className="nav_link" onClick={handleLinkClick}>
-                            Weight Loss
-                            <span className="dropdown_icon_wrapper" onClick={(e) => {
-                                if (window.innerWidth <= 1024) {
-                                    e.preventDefault();
-                                    e.stopPropagation();
-                                    toggleMobileDropdownDirect('weightLoss');
-                                }
-                            }}>
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className={`dropdown_icon ${mobileDropdowns.weightLoss ? 'rotated' : ''}`}>
-                                    <path d="m6 9 6 6 6-6" />
-                                </svg>
-                            </span>
-                        </Link>
-                        <div className="nav_dropdown wl_dropdown">
-                            <div className="dropdown_inner">
-                                <div className="dropdown_group">
-                                    {weightLossServices.map((srv, idx) => (
-                                        <Link 
-                                            key={srv._id || srv.slug || idx} 
-                                            href={`/services/${srv.slug}`} 
-                                            className="dropdown_item" 
-                                            onClick={handleLinkClick}
-                                        >
-                                            {srv.title}
-                                        </Link>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <Link href="/weight-loss" className="nav_link" onClick={handleLinkClick}>Weight Management</Link>
 
                     <div className={`nav_dropdown_container ${dropdownForceClose ? 'force_close' : ''} ${mobileDropdowns.services ? 'mobile_open' : ''}`}>
                         <Link href="/services" className="nav_link" onClick={handleLinkClick}>
@@ -332,14 +301,34 @@ const Navbar = () => {
                                                 </svg>
                                             </div>
                                             <div className="group_services_grid">
-                                                <Link href="/services/blood-pressure" className="dropdown_item" onClick={handleLinkClick}>Blood Pressure</Link>
-                                                <Link href="/services/otitis-media-service" className="dropdown_item" onClick={handleLinkClick}>Otitis Media</Link>
+                                                <Link href="/services/otitis-media-service" className="dropdown_item" onClick={handleLinkClick}>Otitis Media (1–17)</Link>
                                                 <Link href="/services/impetigo-service" className="dropdown_item" onClick={handleLinkClick}>Impetigo</Link>
                                                 <Link href="/services/urinary-tract-infection-service" className="dropdown_item" onClick={handleLinkClick}>UTI Treatment</Link>
                                                 <Link href="/services/infected-bites-service" className="dropdown_item" onClick={handleLinkClick}>Infected Bites</Link>
                                                 <Link href="/services/shingles-service" className="dropdown_item" onClick={handleLinkClick}>Shingles</Link>
                                                 <Link href="/services/sore-throat-service" className="dropdown_item" onClick={handleLinkClick}>Sore Throat</Link>
                                                 <Link href="/services/sinusitis-service" className="dropdown_item" onClick={handleLinkClick}>Sinusitis</Link>
+                                            </div>
+                                        </div>
+                                        <div className={`dropdown_group ${activeCategory === 'NHS Pharmacy Services' ? 'expanded' : ''}`}>
+                                            <div
+                                                className="group_title_toggle"
+                                                onClick={(e) => {
+                                                    e.preventDefault();
+                                                    e.stopPropagation();
+                                                    setActiveCategory(activeCategory === 'NHS Pharmacy Services' ? null : 'NHS Pharmacy Services');
+                                                }}
+                                            >
+                                                <span className="group_title">Other NHS Pharmacy Services</span>
+                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="category_chevron">
+                                                    <path d="m6 9 6 6 6-6" />
+                                                </svg>
+                                            </div>
+                                            <div className="group_services_grid">
+                                                <Link href="/services/blood-pressure" className="dropdown_item" onClick={handleLinkClick}>Blood Pressure Check</Link>
+                                                <Link href="/services/nhs-contraception" className="dropdown_item" onClick={handleLinkClick}>Contraception Service</Link>
+                                                <Link href="/services/new-medicine-service" className="dropdown_item" onClick={handleLinkClick}>New Medicine Service</Link>
+                                                <Link href="/services/discharge-medicines-service" className="dropdown_item" onClick={handleLinkClick}>Discharge Medicines</Link>
                                             </div>
                                         </div>
                                         <div className={`dropdown_group ${activeCategory === 'Private Services' ? 'expanded' : ''}`}>
@@ -359,9 +348,9 @@ const Navbar = () => {
                                             <div className="group_services_grid">
                                                 <Link href="/services/earwax-removal" className="dropdown_item" onClick={handleLinkClick}>Ear Wax Removal</Link>
                                                 <Link href="/services/heart-check" className="dropdown_item" onClick={handleLinkClick}>Heart Check</Link>
-                                                <Link href="/services/strep-a-test-&-treat" className="dropdown_item" onClick={handleLinkClick}>Strep A Testing</Link>
+                                                <Link href="/services/strep-a-test-&-treat" className="dropdown_item" onClick={handleLinkClick}>Strep A Consultation</Link>
                                                 <Link href="/services/cryotherapy" className="dropdown_item" onClick={handleLinkClick}>Cryotherapy</Link>
-                                                <Link href="/services/aesthetics" className="dropdown_item" onClick={handleLinkClick}>Aesthetics</Link>
+                                                <Link href="/weight-loss" className="dropdown_item" onClick={handleLinkClick}>Weight Management</Link>
                                                 <Link href="/services/blood-testing" className="dropdown_item" onClick={handleLinkClick}>Blood Testing</Link>
                                             </div>
                                         </div>
@@ -437,6 +426,9 @@ const Navbar = () => {
 
                     {/* Mobile CTAs inside menu */}
                     <div className="mobile_cta_container">
+                        <a href="tel:01604713297" className="cta_button secondary mobile_cta" onClick={handleLinkClick}>
+                            Call (01604) 713297
+                        </a>
                         <Link href="/track-booking" className="cta_button secondary mobile_cta" onClick={handleLinkClick}>
                             Track Booking
                         </Link>

@@ -6,10 +6,11 @@ import AboutWhy from '../../components/About/AboutValues'; // using AboutValues.
 import AboutBranches from '../../components/About/Branches';
 import AboutFaq from '../../components/About/AboutFaq';
 import { API_URL } from '@/config';
+import { fetchWithTimeout } from '@/lib/fetchWithTimeout';
 
 export const metadata = {
-    title: 'About Us - West Chemist',
-    description: 'Learn more about West Chemist, our mission, and our dedicated community pharmacy services.',
+    title: 'About Us - West Chemist | Pharmacy Northampton',
+    description: 'Learn about West Chemist (Kalki Health Ltd), our GPhC-registered pharmacy in Northampton (4 Kingsley Park Terrace, NN2 7HG), and our NHS & private services.',
 };
 
 export const dynamic = 'force-dynamic';
@@ -18,7 +19,7 @@ export const revalidate = 0;
 export default async function AboutPage() {
     let aboutData = [];
     try {
-        const res = await fetch(`${API_URL}/api/about?t=${Date.now()}`, { cache: 'no-store' });
+        const res = await fetchWithTimeout(`${API_URL}/api/about?t=${Date.now()}`, { cache: 'no-store' }, 5000);
         const json = await res.json();
         if (json.success && Array.isArray(json.data)) {
             aboutData = json.data;

@@ -27,27 +27,27 @@ const weightLossCMSSchema = new mongoose.Schema({
     default: 'main'
   },
   hero: {
-    tag: { type: String, default: 'Pharmacy Service' },
-    title: { type: String, default: 'PHARMACYly Supervised' },
-    highlight: { type: String, default: 'Weight Loss Program' },
-    desc: { type: String, default: 'Achieve safe, sustainable weight reduction with next-generation medical treatments under professional PHARMACY supervision. We offer tailored Wegovy and Mounjaro programs designed for your biology.' },
+    tag: { type: String, default: 'Pharmacy Consultation Service' },
+    title: { type: String, default: 'Pharmacist-Led' },
+    highlight: { type: String, default: 'Weight Management Service' },
+    desc: { type: String, default: 'Achieve safe, sustainable weight management through personalised in-person consultations at our Northampton pharmacy, including clinical BMI assessment, lifestyle guidance, and ongoing pharmacist monitoring.' },
     btn1Text: { type: String, default: 'Book Private Consultation' },
-    btn1Url: { type: String, default: '/book-appointment?service=Weight%20Loss%20Clinic' },
-    btn2Text: { type: String, default: 'Compare Treatments' },
+    btn1Url: { type: String, default: '/book-appointment?service=Weight%20Loss%20Management' },
+    btn2Text: { type: String, default: 'What to Expect' },
     btn2Url: { type: String, default: '#comparison' }
   },
   treatmentsHeader: {
-    subtitle: { type: String, default: 'PHARMACY Treatments' },
-    title: { type: String, default: 'Our Weight Management Options' },
-    desc: { type: String, default: 'We provide MHRA-approved medications and comprehensive health coaching to support your metabolic health journey.' }
+    subtitle: { type: String, default: 'Consultation Service' },
+    title: { type: String, default: 'Our Weight Management Approach' },
+    desc: { type: String, default: 'Every patient begins with a private face-to-face clinical assessment with our GPhC-registered pharmacist to discuss safe, evidence-based weight management options.' }
   },
   comparisonTable: {
-    subtitle: { type: String, default: 'Head to Head' },
-    title: { type: String, default: 'Mounjaro vs Wegovy Comparison' },
-    desc: { type: String, default: 'Compare the features, mechanism, and efficacy of the leading medical weight management treatments.' },
-    col1Name: { type: String, default: 'Parameter' },
-    col2Name: { type: String, default: 'Mounjaro® (Tirzepatide)' },
-    col3Name: { type: String, default: 'Wegovy® (Semaglutide)' },
+    subtitle: { type: String, default: 'Service Overview' },
+    title: { type: String, default: 'Consultation & Support Pathways' },
+    desc: { type: String, default: 'Understand how our pharmacist-led weight management consultation and ongoing monitoring programme supports your health goals.' },
+    col1Name: { type: String, default: 'Stage' },
+    col2Name: { type: String, default: 'Initial Consultation' },
+    col3Name: { type: String, default: 'Ongoing Support' },
     rows: [comparisonRowSchema]
   },
   howItWorks: {

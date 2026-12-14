@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const { requireAdminAuth } = require('../middleware/authMiddleware');
 const { 
   getAvailableSlots, 
   bookAppointment, 
@@ -21,12 +22,13 @@ router.post('/book', bookAppointment);
 router.get('/patient/:patientId', getPatientAppointments);
 router.put('/:id/cancel', cancelAppointment);
 router.put('/:id/request-reschedule', requestRescheduleAppointment);
-router.get('/:id', getAppointmentById);
 
-// Admin-only routes
-router.get('/admin/all', getAllAppointments);
-router.put('/:id/approve', adminApproveAppointment);
-router.put('/:id/reject', adminRejectAppointment);
-router.put('/:id/reschedule', adminRescheduleAppointment);
+// Admin-only routes (Protected by Admin JWT)
+router.get('/admin/all', requireAdminAuth, getAllAppointments);
+router.put('/:id/approve', requireAdminAuth, adminApproveAppointment);
+router.put('/:id/reject', requireAdminAuth, adminRejectAppointment);
+router.put('/:id/reschedule', requireAdminAuth, adminRescheduleAppointment);
+
+router.get('/:id', getAppointmentById);
 
 module.exports = router;

@@ -36,6 +36,16 @@ const serviceSchema = new mongoose.Schema({
     required: true,
     trim: true
   },
+  price: {
+    type: String,
+    default: '',
+    trim: true
+  },
+  priceNote: {
+    type: String,
+    default: '',
+    trim: true
+  },
   features: {
     type: [String],
     default: []

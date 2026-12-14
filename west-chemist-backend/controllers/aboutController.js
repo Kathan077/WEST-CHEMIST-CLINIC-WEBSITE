@@ -10,18 +10,18 @@ const seedAboutDataIfEmpty = async () => {
         {
           type: 'hero',
           title: 'About West Chemist',
-          content: 'Serving our communities for over 20 years, West Chemist is dedicated to providing high-quality prescription medicines, travel health, and personalized patient care. Our team of experienced pharmacists and professional healthcare staff are here to simplify medication management and support you and your family through all stages of life.'
+          content: 'Serving our Northampton community, West Chemist is dedicated to providing high-quality prescription medicines, travel health, and personalised patient care. Our team of experienced pharmacists and healthcare staff are here to support you and your family through all stages of life.'
         },
         // Stats
         {
           type: 'stat',
-          title: '15,000+',
-          content: 'Prescriptions Dispensed'
+          title: 'GPhC 1035465',
+          content: 'Registered Northampton Pharmacy'
         },
         {
           type: 'stat',
-          title: '10,000+',
-          content: 'Patients Served'
+          title: 'Open 7 Days',
+          content: 'Community & NHS Care'
         },
 
         // Cards (Mission, Vision, Values)
@@ -136,22 +136,22 @@ const seedAboutDataIfEmpty = async () => {
     if (impactCount === 0) {
       const defaultImpact = {
         type: 'impact',
-        title: 'Our Impact in Numbers',
-        content: 'At West Chemist, we go beyond dispensing medicines to provide dedicated community healthcare.',
+        title: 'Our Pharmacy Commitment',
+        content: 'At West Chemist in Northampton, we go beyond dispensing medicines to provide dedicated community healthcare.',
         icon: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=800&q=90',
         metadata: {
-          stat1_num: '15',
-          stat1_label: 'Years of Excellence',
-          stat1_suffix: '+',
-          stat2_num: '10',
-          stat2_label: 'Qualified Pharmacists & Staff',
-          stat2_suffix: '+',
-          stat3_num: '99',
-          stat3_label: 'Patient Satisfaction',
-          stat3_suffix: '%',
-          stat4_num: '2000',
-          stat4_label: 'Happy Clients',
-          stat4_suffix: '+'
+          stat1_num: '7',
+          stat1_label: 'Days Open Every Week',
+          stat1_suffix: '',
+          stat2_num: '1035465',
+          stat2_label: 'GPhC Registered Pharmacy',
+          stat2_suffix: '',
+          stat3_num: '7',
+          stat3_label: 'NHS Pharmacy First Pathways',
+          stat3_suffix: '',
+          stat4_num: '1',
+          stat4_label: 'Private Consultation Room',
+          stat4_suffix: ''
         }
       };
       await AboutItem.create(defaultImpact);
@@ -244,6 +244,36 @@ const getAboutItems = async (req, res) => {
         $set: {
           'metadata.stat2_num': '',
           'metadata.stat2_label': ''
+        }
+      }
+    );
+
+    // 4. Remove unverified marketing stats (15,000+, 10,000+, 99%, 2000+) if still in DB
+    await AboutItem.updateMany(
+      { type: 'stat', title: '15,000+' },
+      { $set: { title: 'GPhC 1035465', content: 'Registered Northampton Pharmacy' } }
+    );
+    await AboutItem.updateMany(
+      { type: 'stat', title: '10,000+' },
+      { $set: { title: 'Open 7 Days', content: 'Community & NHS Care' } }
+    );
+    await AboutItem.updateMany(
+      { type: 'impact', 'metadata.stat4_num': '2000' },
+      {
+        $set: {
+          title: 'Our Pharmacy Commitment',
+          'metadata.stat1_num': '7',
+          'metadata.stat1_label': 'Days Open Every Week',
+          'metadata.stat1_suffix': '',
+          'metadata.stat2_num': '1035465',
+          'metadata.stat2_label': 'GPhC Registered Pharmacy',
+          'metadata.stat2_suffix': '',
+          'metadata.stat3_num': '7',
+          'metadata.stat3_label': 'NHS Pharmacy First Pathways',
+          'metadata.stat3_suffix': '',
+          'metadata.stat4_num': '1',
+          'metadata.stat4_label': 'Private Consultation Room',
+          'metadata.stat4_suffix': ''
         }
       }
     );

@@ -9,71 +9,37 @@ const exactServices = [
   // --- Private Services ---
   {
     slug: "period-delay",
-    title: "Period delay service",
+    title: "Period delay consultation",
     cat: "Women's Health",
     parentCategory: "Private Services",
     img: "https://images.unsplash.com/photo-1550572017-ed200f5e6399?w=600&q=80",
-    desc: "Discreet consultation and same-day prescription medication (Norethisterone) to safely postpone your period for holidays, special events, or travel.",
+    desc: "Discreet pharmacist consultation to assess suitability and discuss period delay options for holidays, special events, or travel. Subject to clinical assessment.",
     duration: "15 Mins",
     features: [
       "Private consultation with trained practitioners",
-      "Assessment of suitability",
-      "Direct prescription issued if safe",
-      "Tailored administration guidance"
+      "Clinical suitability assessment",
+      "Tailored guidance based on medical history",
+      "No guarantee of medication supply without assessment"
     ],
     color: "#4B2D71",
     onHome: true
   },
-  // --- Weight Loss Services ---
+  // --- Weight Management Consultation ---
   {
-    slug: "mounjaro",
-    title: "Mounjaro Injections",
-    cat: "Weight Loss",
-    parentCategory: "Weight Loss",
-    img: "/images/mounjaro_pen.png",
-    desc: "Breakthrough once-weekly dual GIP & GLP-1 injection clinically proven to deliver up to 20.9% average weight reduction with continuous guidance from trained practitioners.",
-    duration: "45 Mins",
-    features: [
-      "Once-weekly subcutaneous injection",
-      "Dual hormone GIP/GLP-1 activation",
-      "Average weight reduction up to 20.9%",
-      "Dosage titration led by trained practitioners"
-    ],
-    color: "#4338ca",
-    onHome: true
-  },
-  {
-    slug: "wegovy",
-    title: "Wegovy Injections",
-    cat: "Weight Loss",
-    parentCategory: "Weight Loss",
-    img: "/images/wegovy_pen.png",
-    desc: "Clinically proven once-weekly semaglutide injection that mimics natural fullness hormones to curb appetite and control portions, supported by trained practitioners.",
+    slug: "weight-loss-management",
+    title: "Weight Management Consultation",
+    cat: "Weight Management",
+    parentCategory: "Private Services",
+    img: "https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=600&q=80",
+    desc: "Private, pharmacist-led consultations focused on your overall health, lifestyle, and clinical suitability. Treatment options depend on individual assessment and eligibility.",
     duration: "30 Mins",
     features: [
-      "Once-weekly subcutaneous injection",
-      "Mimics natural satiety GLP-1 hormone",
-      "Average weight loss of 15% of body weight",
-      "Comprehensive lifestyle & nutritional support"
+      "Comprehensive clinical & BMI assessment",
+      "Review of medical history and current medication",
+      "Individualised weight management & nutrition advice",
+      "Ongoing monitoring and safety reviews"
     ],
     color: "#1a6b5c",
-    onHome: true
-  },
-  {
-    slug: "wegovy-pills",
-    title: "Wegovy Pills",
-    cat: "Weight Loss",
-    parentCategory: "Weight Loss",
-    img: "https://images.unsplash.com/photo-1584308919139-332c34f370d5?w=600&q=80",
-    desc: "Convenient daily oral GLP-1 tablet therapy providing effective appetite regulation and steady weight reduction for patients preferring a needle-free option under trained practitioners.",
-    duration: "15 Mins",
-    features: [
-      "Daily oral capsule option",
-      "Regulates appetite & food intake",
-      "PHARMACY health & BMI monitoring",
-      "In-clinic prescribing & dispensing"
-    ],
-    color: "#b45309",
     onHome: true
   },
   {
@@ -135,13 +101,13 @@ const exactServices = [
     cat: "NHS Pharmacy First",
     parentCategory: "NHS Services (Pharmacy First)",
     img: "https://images.unsplash.com/photo-1559839734-2b71f1536783?w=600&q=80",
-    desc: "Free NHS PHARMACY otoscopic ear assessment and prescription treatment (if indicated) for children aged 1 to 17 under Pharmacy First.",
+    desc: "Free NHS clinical otoscopic ear assessment and advice (with appropriate NHS care if clinically indicated) for children aged 1 to 17 under Pharmacy First.",
     duration: "15-20 Mins",
     features: [
       "Otoscope ear inspection by trained practitioners",
       "Symptom and fever scoring",
-      "NHS fully funded diagnostic check",
-      "Antibiotics dispensed if criteria met"
+      "NHS fully funded clinical assessment",
+      "Clinically appropriate treatment if criteria met"
     ]
   },
   {
@@ -150,11 +116,11 @@ const exactServices = [
     cat: "NHS Pharmacy First",
     parentCategory: "NHS Services (Pharmacy First)",
     img: "https://images.unsplash.com/photo-1584308919139-332c34f370d5?w=600&q=80",
-    desc: "Fast clinical assessment and prescription antibiotics or creams to clear bacterial skin sores without a GP appointment.",
+    desc: "Fast clinical assessment and guidance for impetigo skin sores, with clinically appropriate NHS care if eligible without a GP appointment.",
     duration: "15 Mins",
     features: [
       "Private skin assessment",
-      "Topical or oral prescription antibiotics",
+      "Clinically appropriate treatment if eligible",
       "NHS Pharmacy First fully funded",
       "Contagion advice and prevention guidelines"
     ]
@@ -165,12 +131,12 @@ const exactServices = [
     cat: "NHS Pharmacy First",
     parentCategory: "NHS Services (Pharmacy First)",
     img: "https://images.unsplash.com/photo-1576091160550-217359f4bd08?w=600&q=80",
-    desc: "Clinical review to treat secondary bacterial bite infections, with rapid prescription antibiotics to prevent spreading.",
+    desc: "Clinical review for infected insect bites, offering symptom relief advice and clinically appropriate NHS care if criteria are met.",
     duration: "15 Mins",
     features: [
       "Local skin swelling and infection review",
       "Antihistamine and pain management tips",
-      "Prescription antibiotics where indicated",
+      "Clinically appropriate treatment where indicated",
       "NHS Pharmacy First funded service"
     ]
   },
@@ -180,12 +146,12 @@ const exactServices = [
     cat: "NHS Pharmacy First",
     parentCategory: "NHS Services (Pharmacy First)",
     img: "https://images.unsplash.com/photo-1584308919139-332c34f370d5?w=600&q=80",
-    desc: "Urgent clinical assessment and prescription antiviral medication to halt rash progression and relieve nerve pain.",
+    desc: "Prompt clinical assessment for shingles symptoms to discuss pain relief and appropriate NHS management options if eligible.",
     duration: "15 Mins",
     features: [
-      "Urgent PHARMACY rash evaluation",
-      "Prescription antivirals within key window",
-      "Neuralgia risk prevention advice",
+      "Urgent clinical rash evaluation",
+      "Timely assessment within clinical window",
+      "Pain & nerve discomfort advice",
       "NHS Pharmacy First funded service"
     ]
   },
@@ -195,12 +161,12 @@ const exactServices = [
     cat: "NHS Pharmacy First",
     parentCategory: "NHS Services (Pharmacy First)",
     img: "https://images.unsplash.com/photo-1559839734-2b71f1536783?w=600&q=80",
-    desc: "Expert evaluation for persistent sinus pain and congestion, providing prescription sprays or antibiotics for fast relief.",
+    desc: "Expert clinical evaluation for persistent sinus pain and congestion, providing symptom relief advice and appropriate NHS care where indicated.",
     duration: "15 Mins",
     features: [
       "Sinus pressure and symptom duration check",
-      "Nasal spray and steroid option assessment",
-      "Antibiotic treatments if PHARMACYly indicated",
+      "Nasal care & self-care option assessment",
+      "Clinically appropriate care if indicated",
       "NHS Pharmacy First funded service"
     ]
   },
@@ -210,12 +176,12 @@ const exactServices = [
     cat: "NHS Pharmacy First",
     parentCategory: "NHS Services (Pharmacy First)",
     img: "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=600&q=80",
-    desc: "Clinical FeverPAIN throat assessment with immediate prescription antibiotics dispensed for confirmed bacterial infections.",
+    desc: "Clinical FeverPAIN throat assessment providing self-care advice and appropriate NHS management options if clinical criteria are met.",
     duration: "10 Mins",
     features: [
       "FeverPAIN diagnostic score assessment",
-      "PHARMACY swab verification if needed",
-      "Direct antibiotic prescribing if positive",
+      "Clinical throat evaluation",
+      "Clinically appropriate care if indicated",
       "NHS Pharmacy First funded service"
     ]
   },
@@ -225,20 +191,20 @@ const exactServices = [
     cat: "NHS Pharmacy First",
     parentCategory: "NHS Services (Pharmacy First)",
     img: "https://images.unsplash.com/photo-1576091160550-217359f4bd08?w=600&q=80",
-    desc: "Confidential same-day assessment and prescription antibiotic treatment for uncomplicated cystitis in women aged 16–64.",
+    desc: "Confidential same-day clinical assessment for uncomplicated cystitis symptoms in women aged 16–64 under NHS Pharmacy First.",
     duration: "15 Mins",
     features: [
-      "Confidential urine sample evaluation",
-      "Diagnostics by trained practitioners",
-      "Immediate antibiotic dispensing if suitable",
+      "Confidential symptom evaluation",
+      "Assessment by trained practitioners",
+      "Clinically appropriate NHS care if eligible",
       "NHS Pharmacy First fully funded"
     ]
   },
   {
     slug: "nhs-blood-pressure",
     title: "Blood pressure testing",
-    cat: "NHS Advanced Care",
-    parentCategory: "NHS Services (Pharmacy First)",
+    cat: "NHS Pharmacy Service",
+    parentCategory: "NHS Pharmacy Services",
     img: "https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?w=600&q=80",
     desc: "Free NHS cardiovascular check in a private room, with on-the-spot readings and free 24-hour ambulatory monitoring.",
     duration: "10 Mins",
@@ -252,8 +218,8 @@ const exactServices = [
   {
     slug: "nhs-contraception",
     title: "Contraception and Emergency contraception service",
-    cat: "NHS Advanced Care",
-    parentCategory: "NHS Services (Pharmacy First)",
+    cat: "NHS Pharmacy Service",
+    parentCategory: "NHS Pharmacy Services",
     img: "https://images.unsplash.com/photo-1550572017-ed200f5e6399?w=600&q=80",
     desc: "Free NHS emergency hormonal contraception (morning after pill) and routine oral contraception consultation and supply.",
     duration: "15 Mins",
@@ -268,7 +234,7 @@ const exactServices = [
     slug: "nhs-flu-vaccination",
     title: "NHS and Private Seasonal Flu vaccination service",
     cat: "Immunization Care",
-    parentCategory: "NHS Services (Pharmacy First)",
+    parentCategory: "NHS Pharmacy Services",
     img: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=600&q=80",
     desc: "Protect yourself against seasonal influenza with our professional NHS-funded and private flu vaccination services.",
     duration: "10 Mins",
@@ -283,7 +249,7 @@ const exactServices = [
     slug: "nhs-covid-vaccination",
     title: "NHS and Private Covid Vaccination service",
     cat: "Immunization Care",
-    parentCategory: "NHS Services (Pharmacy First)",
+    parentCategory: "NHS Pharmacy Services",
     img: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=600&q=80",
     desc: "Stay protected against COVID-19 with the latest booster vaccinations, available for eligible NHS groups and private bookings.",
     duration: "10 Mins",
@@ -298,7 +264,7 @@ const exactServices = [
     slug: "nhs-meningitis-b",
     title: "NHS and Private Meningitis B vaccination service",
     cat: "Immunization Care",
-    parentCategory: "NHS Services (Pharmacy First)",
+    parentCategory: "NHS Pharmacy Services",
     img: "https://images.unsplash.com/photo-1579154236594-c199f3768fb9?w=600&q=80",
     desc: "Effective immunization safeguarding against Group B meningococcal disease, available for childhood schedule booster or private requests.",
     duration: "15 Mins",
@@ -523,17 +489,17 @@ const exactServices = [
   },
   {
     slug: "travel-malaria-tablets",
-    title: "Malaria tablets",
-    cat: "Travel Medication",
+    title: "Malaria Prevention Consultation",
+    cat: "Travel Health Consultation",
     parentCategory: "Travel Clinic",
     img: "https://images.unsplash.com/photo-1550572017-ed200f5e6399?w=600&q=80",
-    desc: "Clinical consultation and prescription antimalarial tablets (such as Atovaquone/Proguanil or Doxycycline) matched to your destination's risk profile.",
+    desc: "Private travel consultation to assess destination malaria risk and discuss clinically appropriate preventative options matched to your itinerary and medical history.",
     duration: "15 Mins",
     features: [
-      "PHARMACY choice of suitable antimalarials",
-      "Calculated dosing matching travel timeline",
-      "Side effect profile overview",
-      "Direct dispensing of prophylaxis medication"
+      "Destination-specific malaria risk assessment",
+      "Review of medical history and suitability",
+      "Bite avoidance and prevention advice",
+      "Clear travel schedule guidance"
     ]
   }
 ];
@@ -553,6 +519,7 @@ const seedExactServices = async () => {
     console.log(`📂 Seeding parent categories...`);
     const defaultCategories = [
       { name: "NHS Services (Pharmacy First)", slug: "nhs-services-pharmacy-first" },
+      { name: "NHS Pharmacy Services", slug: "nhs-pharmacy-services" },
       { name: "Private Services", slug: "private-services" },
       { name: "Travel Clinic", slug: "travel-clinic" }
     ];

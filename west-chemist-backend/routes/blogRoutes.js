@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const { requireAdminAuth } = require('../middleware/authMiddleware');
 const { 
   getAllBlogs, 
   getBlogBySlug, 
@@ -13,13 +14,13 @@ const blogUpload = require('../middleware/blogUploadMiddleware');
 router.get('/', getAllBlogs);
 router.get('/:slug', getBlogBySlug);
 
-// Admin-facing actions (direct CRUD on blogs)
-router.post('/', createBlog);
-router.put('/:id', updateBlog);
-router.delete('/:id', deleteBlog);
+// Admin-facing actions (Protected by Admin JWT)
+router.post('/', requireAdminAuth, createBlog);
+router.put('/:id', requireAdminAuth, updateBlog);
+router.delete('/:id', requireAdminAuth, deleteBlog);
 
 // Multiple image upload route (accepts form field 'files' up to 5 files)
-router.post('/upload', blogUpload.array('files', 5), (req, res) => {
+router.post('/upload', requireAdminAuth, blogUpload.array('files', 5), (req, res) => {
   try {
     if (!req.files || req.files.length === 0) {
       return res.status(400).json({

@@ -1,4 +1,4 @@
-﻿const nodemailer = require('nodemailer');
+const nodemailer = require('nodemailer');
 
 const getFrontendUrl = () => {
   // Use FRONTEND_URL from environment or fallback to production URL
@@ -47,10 +47,10 @@ const sendBookingConfirmation = async (appointment, patient) => {
       </div>
       
       <p>Dear <strong>${patient.fullName}</strong>,</p>
-      <p>Thank you for booking with West Chemist. We are pleased to confirm that your appointment has been scheduled and your identity verification was successful.</p>
+      <p>Thank you for booking with West Chemist (4 Kingsley Park Terrace, Northampton, NN2 7HG). Your appointment request has been approved and confirmed by our pharmacy team.</p>
       
       <div style="background-color: #f0fdfa; border-left: 4px solid #0d9488; padding: 15px; margin: 20px 0; border-radius: 4px;">
-        <h3 style="color: #0f766e; margin-top: 0; margin-bottom: 10px;">Appointment Ticket</h3>
+        <h3 style="color: #0f766e; margin-top: 0; margin-bottom: 10px;">Confirmed Appointment</h3>
         <table style="width: 100%; font-size: 14px;">
           <tr>
             <td style="color: #666; padding: 4px 0; width: 120px;">Patient:</td>
@@ -61,7 +61,7 @@ const sendBookingConfirmation = async (appointment, patient) => {
             <td><strong>${patient.mobile}</strong></td>
           </tr>
           <tr>
-            <td style="color: #666; padding: 4px 0;">PHARMACY Service:</td>
+            <td style="color: #666; padding: 4px 0;">Pharmacy Service:</td>
             <td><strong>${appointment.service}</strong></td>
           </tr>
           <tr>
@@ -77,22 +77,22 @@ const sendBookingConfirmation = async (appointment, patient) => {
             <td><strong style="color: #0d9488; font-size: 16px;">${appointment.time}</strong></td>
           </tr>
           <tr>
-            <td style="color: #666; padding: 4px 0;">ID Status:</td>
-            <td><strong style="color: #16a34a;">✅ Verified</strong></td>
+            <td style="color: #666; padding: 4px 0;">Status:</td>
+            <td><strong style="color: #16a34a;">Confirmed</strong></td>
           </tr>
         </table>
       </div>
       
       <p style="font-size: 13px; color: #666;">
         <strong>Important Information:</strong><br>
-        Please arrive 5 minutes before your scheduled appointment time. If you need to reschedule or cancel your appointment, please contact the clinic directly at least 24 hours in advance.
+        Please arrive 5 minutes before your scheduled appointment time. Any identity verification required for clinical services takes place in person at the pharmacy. If you need to reschedule or cancel, please contact us at least 24 hours in advance on (01604) 713297.
       </p>
       
       <hr style="border: 0; border-top: 1px solid #e0e0e0; margin: 20px 0;">
       
       <div style="text-align: center; color: #999; font-size: 12px;">
         <p>This is an automated message, please do not reply directly to this email.</p>
-        <p>🔒 Secure & NHS Accredited PHARMACY Services</p>
+        <p>West Chemist (Kalki Health Ltd) · GPhC Reg No: 1035465 · NHS Pharmacy Services Available</p>
       </div>
     </div>
   `;
@@ -220,17 +220,17 @@ const sendBookingReceived = async (appointment, patient) => {
       </div>
       
       <p>Dear <strong>${patient.fullName}</strong>,</p>
-      <p>We have received your appointment request. In compliance with GPhC regulations, a Superintendent Pharmacist will verify your identity verification document and audit your booking shortly.</p>
+      <p>We have received your provisional appointment request for West Chemist, Northampton. Please note that your appointment is not confirmed until reviewed and approved by our pharmacy team. Any required identity check takes place in person on arrival.</p>
       
       <div style="background-color: #fffbeb; border-left: 4px solid #d97706; padding: 15px; margin: 20px 0; border-radius: 4px;">
-        <h3 style="color: #b45309; margin-top: 0; margin-bottom: 10px;">Booking Details</h3>
+        <h3 style="color: #b45309; margin-top: 0; margin-bottom: 10px;">Provisional Request Details</h3>
         <table style="width: 100%; font-size: 14px;">
           <tr>
             <td style="color: #666; padding: 4px 0; width: 120px;">Patient:</td>
             <td><strong>${patient.fullName}</strong></td>
           </tr>
           <tr>
-            <td style="color: #666; padding: 4px 0;">PHARMACY Service:</td>
+            <td style="color: #666; padding: 4px 0;">Pharmacy Service:</td>
             <td><strong>${appointment.service}</strong></td>
           </tr>
           <tr>
@@ -238,29 +238,29 @@ const sendBookingReceived = async (appointment, patient) => {
             <td><strong>${appointment.clinic}</strong></td>
           </tr>
           <tr>
-            <td style="color: #666; padding: 4px 0;">Date:</td>
+            <td style="color: #666; padding: 4px 0;">Requested Date:</td>
             <td><strong>${appointment.date}</strong></td>
           </tr>
           <tr>
-            <td style="color: #666; padding: 4px 0;">Time Slot:</td>
+            <td style="color: #666; padding: 4px 0;">Requested Slot:</td>
             <td><strong style="color: #b45309; font-size: 16px;">${appointment.time}</strong></td>
           </tr>
           <tr>
-            <td style="color: #666; padding: 4px 0;">ID Status:</td>
-            <td><strong style="color: #d97706;">⏳ Awaiting Audit</strong></td>
+            <td style="color: #666; padding: 4px 0;">Request Status:</td>
+            <td><strong style="color: #d97706;">Awaiting Pharmacy Confirmation</strong></td>
           </tr>
         </table>
       </div>
       
       <p style="font-size: 13px; color: #666;">
-        Once approved, you will receive a confirmation email with your secured PHARMACY slot details. You can track the status of your booking at any time via the patient portal.
+        Once approved, you will receive a confirmation notification. You can check the status of your request at any time on our Track Booking page.
       </p>
       
       <hr style="border: 0; border-top: 1px solid #e0e0e0; margin: 20px 0;">
       
       <div style="text-align: center; color: #999; font-size: 12px;">
         <p>This is an automated message, please do not reply directly to this email.</p>
-        <p>🔒 Secure & NHS Accredited PHARMACY Services</p>
+        <p>West Chemist (Kalki Health Ltd) · GPhC Reg No: 1035465 · NHS Pharmacy Services Available</p>
       </div>
     </div>
   `;
@@ -347,7 +347,7 @@ const sendRescheduleNotice = async (appointment, patient) => {
       
       <div style="text-align: center; color: #999; font-size: 12px;">
         <p>This is an automated message, please do not reply directly to this email.</p>
-        <p>🔒 Secure & NHS Accredited PHARMACY Services</p>
+        <p>West Chemist (Kalki Health Ltd) · GPhC Reg No: 1035465 · NHS Pharmacy Services Available</p>
       </div>
     </div>
   `;
@@ -376,10 +376,72 @@ const sendRescheduleNotice = async (appointment, patient) => {
   }
 };
 
+/**
+ * Send neutral acknowledgement for complaint/feedback submission without exposing health details.
+ * Also notifies the pharmacy's designated complaints mailbox with reference number only.
+ * @param {Object} complaint - Complaint document
+ */
+const sendComplaintReceipt = async (complaint) => {
+  const transporter = createTransporter();
+  const from = process.env.EMAIL_FROM || '"West Chemist" <noreply@westchemist.co.uk>';
+  const pharmacyMailbox = process.env.COMPLAINTS_EMAIL || 'kalkihealthltd@gmail.com';
+  const isEmail = complaint.contactEmail && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(complaint.contactEmail);
+
+  const staffHtml = `
+    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e2e8f0; border-radius: 8px;">
+      <h2 style="color: #2d1b69; margin: 0 0 10px 0;">New Feedback / Complaint Received</h2>
+      <p>A new confidential submission has been logged in the West Chemist Admin Portal.</p>
+      <p><strong>Reference:</strong> ${complaint.referenceNumber}<br>
+      <strong>Type:</strong> ${complaint.feedbackType}<br>
+      <strong>Service Category:</strong> ${complaint.service}</p>
+      <p style="font-size: 13px; color: #64748b;">For patient confidentiality, full details are stored securely in the Admin Portal and are not included in unencrypted email alerts. Please sign in to review and acknowledge within 3 working days.</p>
+    </div>
+  `;
+
+  const patientHtml = `
+    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e2e8f0; border-radius: 8px;">
+      <h2 style="color: #2d1b69; margin: 0 0 10px 0;">West Chemist — Feedback Received</h2>
+      <p>Dear ${complaint.fullName},</p>
+      <p>Thank you for contacting West Chemist (4 Kingsley Park Terrace, Northampton, NN2 7HG). We have received your submission confidentially.</p>
+      <p><strong>Reference Number:</strong> ${complaint.referenceNumber}</p>
+      <p>If your submission is a complaint, our Complaints Manager will acknowledge it within 3 working days and arrange an investigation.</p>
+      <p style="font-size: 12px; color: #64748b;">West Chemist (Kalki Health Ltd) · GPhC Reg No: 1035465 · Tel: (01604) 713297</p>
+    </div>
+  `;
+
+  if (!transporter) {
+    console.log(`\n=================== [MOCK COMPLAINT RECEIPT] ===================`);
+    console.log(`Reference: ${complaint.referenceNumber} | Type: ${complaint.feedbackType} | Staff Alert: ${pharmacyMailbox}`);
+    if (isEmail) console.log(`Patient Receipt To: ${complaint.contactEmail}`);
+    console.log(`================================================================\n`);
+    return;
+  }
+
+  try {
+    await transporter.sendMail({
+      from,
+      to: pharmacyMailbox,
+      subject: `Confidential Feedback Logged (${complaint.referenceNumber}) - West Chemist`,
+      html: staffHtml
+    });
+    if (isEmail) {
+      await transporter.sendMail({
+        from,
+        to: complaint.contactEmail,
+        subject: `We have received your feedback (${complaint.referenceNumber}) - West Chemist`,
+        html: patientHtml
+      });
+    }
+  } catch (error) {
+    console.error(`❌ Failed to send complaint receipt email: ${error.message}`);
+  }
+};
+
 module.exports = {
   sendBookingConfirmation,
   sendVerificationResult,
   sendBookingReceived,
-  sendRescheduleNotice
+  sendRescheduleNotice,
+  sendComplaintReceipt
 };
 

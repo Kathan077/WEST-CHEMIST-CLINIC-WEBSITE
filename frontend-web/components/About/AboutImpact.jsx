@@ -13,21 +13,21 @@ const resolveImage = (src) => {
 };
 
 const DEFAULT_IMPACT = {
-    title: 'Our Impact in Numbers',
-    content: 'At West Chemist, we go beyond dispensing medicines to provide dedicated community healthcare.',
+    title: 'Our Pharmacy Commitment',
+    content: 'At West Chemist in Northampton, we go beyond dispensing medicines to provide dedicated community healthcare.',
     icon: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=800&q=90',
-    stat1_num: '40',
-    stat1_label: 'Years of Excellence',
-    stat1_suffix: '+',
-    stat2_num: '10',
-    stat2_label: 'Qualified Pharmacists & Staff',
-    stat2_suffix: '+',
-    stat3_num: '99',
-    stat3_label: 'Patient Satisfaction',
-    stat3_suffix: '%',
-    stat4_num: '2000',
-    stat4_label: 'Happy Clients',
-    stat4_suffix: '+'
+    stat1_num: '7',
+    stat1_label: 'Days Open Every Week',
+    stat1_suffix: '',
+    stat2_num: '1035465',
+    stat2_label: 'GPhC Registered Pharmacy',
+    stat2_suffix: '',
+    stat3_num: '7',
+    stat3_label: 'NHS Pharmacy First Pathways',
+    stat3_suffix: '',
+    stat4_num: '1',
+    stat4_label: 'Private Consultation Room',
+    stat4_suffix: ''
 };
 
 export default function AboutImpact({ initialImpact }) {

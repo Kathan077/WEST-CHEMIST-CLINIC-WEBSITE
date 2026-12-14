@@ -33,7 +33,7 @@ const isWeightLoss = (s) => {
     const cat = (s.cat || '').toLowerCase();
     const parentCat = (s.parentCategory || '').toLowerCase();
     const title = (s.title || '').toLowerCase();
-    return parentCat.includes('weight') || cat.includes('weight') || slug === 'wegovy' || slug === 'mounjaro' || title.includes('weight') || title.includes('wegovy') || title.includes('mounjaro');
+    return parentCat.includes('weight') || cat.includes('weight') || title.includes('weight') || slug.includes('weight');
 };
 
 const isVaccination = (s) => {

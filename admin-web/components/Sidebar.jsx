@@ -44,11 +44,12 @@ export default function Sidebar({ activePage }) {
     // Fetch pending appointments count for the badge
     const fetchPending = async () => {
       try {
-        const res = await fetch(`${API_URL}/api/appointments`);
+        const res = await fetch(`${API_URL}/api/appointments/admin/all`);
         if (res.ok) {
           const data = await res.json();
-          if (data.success && Array.isArray(data.appointments)) {
-            const count = data.appointments.filter(a => ['pending', 'confirmed'].includes(a.status)).length;
+          const list = data.data || data.appointments || [];
+          if (data.success && Array.isArray(list)) {
+            const count = list.filter(a => ['pending', 'confirmed'].includes(a.status)).length;
             setPendingCount(count || null);
           }
         }
@@ -72,6 +73,7 @@ export default function Sidebar({ activePage }) {
     { label: 'Patients',           path: '/patients?view=patients',     icon: ICONS.users,  active: activePage === 'patients' },
     { label: 'Schedule Manager',   path: '/schedule',                   icon: ICONS.cal,    active: activePage === 'schedule' },
     { label: 'Compliance',         path: '/compliance',                 icon: ICONS.shield, active: activePage === 'compliance' },
+    { label: 'Complaints',         path: '/complaints',                 icon: ICONS.info,   active: activePage === 'complaints' },
     { label: 'Services & Content', path: '/services',                   icon: ICONS.edit,   active: activePage === 'services' },
     { label: 'Vaccination Manager',path: '/vaccination',                icon: ICONS.doc,    active: activePage === 'vaccination' },
     { label: 'Weight Loss Manager',path: '/weight-loss',                icon: ICONS.doc,    active: activePage === 'weight-loss' },

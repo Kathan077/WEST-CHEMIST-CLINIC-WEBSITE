@@ -5,6 +5,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import '../patients/dashboard.css';
 import './weight-loss.css';
 import Sidebar from '@/components/Sidebar';
+import { detectPomComplianceIssues } from '@/utils/pomComplianceCheck';
 
 /* ─── SVG Icon helper ─── */
 const I = ({ d, s = 16 }) => (
@@ -47,11 +48,11 @@ const ICONS = {
 const slugify = t => (t || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
 
 const WL_TREATMENTS = [
-  { label: 'Wegovy (Semaglutide)', color: '#1a6b5c' },
-  { label: 'Mounjaro (Tirzepatide)', color: '#4338ca' },
-  { label: 'Orlistat', color: '#b45309' },
-  { label: 'Lifestyle & Diet Plan', color: '#be185d' },
-  { label: 'BMI Assessment', color: '#0369a1' },
+  { label: 'Weight Management Consultation', color: '#1a6b5c' },
+  { label: 'Clinical & BMI Assessment', color: '#4338ca' },
+  { label: 'Medical History Review', color: '#b45309' },
+  { label: 'Lifestyle & Nutrition Plan', color: '#be185d' },
+  { label: 'Ongoing Progress Review', color: '#0369a1' },
 ];
 
 const getImgUrl = img => {
@@ -86,48 +87,48 @@ export default function AdminWeightLossPage() {
   const [isSavingCMS, setIsSavingCMS] = useState(false);
   const [cmsForm, setCmsForm] = useState({
     hero: {
-      tag: 'Pharmacy Service',
-      title: 'PHARMACYly Supervised',
-      highlight: 'Weight Loss Program',
-      desc: 'Achieve safe, sustainable weight reduction with next-generation medical treatments under professional PHARMACY supervision. We offer tailored Wegovy and Mounjaro programs designed for your biology.',
-      btn1Text: 'Book Private Consultation',
-      btn1Url: '/book-appointment?service=Weight%20Loss%20Clinic',
-      btn2Text: 'Compare Treatments',
+      tag: 'Private Weight Management Clinic',
+      title: 'Professional support for your',
+      highlight: 'weight management journey',
+      desc: 'At West Chemist, our weight management clinic offers private, pharmacist-led consultations focused on your overall health, lifestyle, and clinical suitability.',
+      btn1Text: 'Book a Weight Management Consultation',
+      btn1Url: '/book-appointment?service=Weight%20Management%20Consultation',
+      btn2Text: 'What Your Consultation Includes',
       btn2Url: '#comparison'
     },
     treatmentsHeader: {
-      subtitle: 'PHARMACY Treatments',
-      title: 'Our Weight Management Options',
-      desc: 'We provide MHRA-approved medications and comprehensive health coaching to support your metabolic health journey.'
+      subtitle: 'Private Weight Management Clinic',
+      title: 'What Your Consultation Includes',
+      desc: 'Every patient begins with a private face-to-face clinical assessment with our GPhC-registered pharmacist.'
     },
     comparisonTable: {
-      subtitle: 'TREATMENT COMPARISON',
-      title: 'Mounjaro vs Wegovy: Understanding Your Options',
-      desc: 'Mounjaro and Wegovy are prescription medicines used for weight management in eligible patients. Explore their key differences, how they work, and how they are administered to better understand your options. Our pharmacy team can help you discuss the potential benefits and risks with a qualified healthcare professional.',
-      col1Name: 'Parameter',
-      col2Name: 'Mounjaro® (Tirzepatide)',
-      col3Name: 'Wegovy® (Semaglutide)',
+      subtitle: 'CONSULTATION OVERVIEW',
+      title: 'What Your Consultation Includes',
+      desc: 'Understand how our pharmacist-led consultation covers clinical assessment, medical history review, individualised lifestyle guidance, and ongoing monitoring.',
+      col1Name: 'Focus Area',
+      col2Name: 'Initial Consultation',
+      col3Name: 'Ongoing Support',
       rows: []
     },
     howItWorks: {
       subtitle: 'YOUR PATH TO BETTER HEALTH',
-      title: 'Your Weight Management Journey, Step by Step',
-      desc: 'Our pharmacy team provides personalised guidance throughout your weight management journey, from your initial consultation and suitability assessment to treatment support and ongoing follow-up.',
+      title: 'How Our Weight Management Clinic Works',
+      desc: 'Our pharmacy team provides personalised guidance throughout your weight management journey, from initial assessment to ongoing follow-up.',
       steps: []
     },
     faqs: {
       subtitle: 'SUPPORT',
       title: 'Frequently Asked Questions',
-      desc: 'Find answers to common questions about our private weight management service, treatment options, eligibility, and ongoing pharmacy support.',
+      desc: 'Find clear answers about our private weight management consultation service, clinical suitability, and ongoing pharmacy support.',
       items: []
     },
     cta: {
-      eyebrow: 'Start Today',
-      title: 'Ready to Begin Your Weight Loss Journey?',
-      desc: 'Take control of your health. Book an in-person PHARMACY assessment today with our professional team.',
-      btnText: 'Book Your Consultation Now',
-      btnUrl: '/book-appointment?service=Weight%20Loss%20Clinic',
-      note: 'Subject to PHARMACY suitability assessment. Patients must be aged 18 or over.'
+      eyebrow: 'Important Information',
+      title: 'Ready to Book a Weight Management Consultation?',
+      desc: 'Book a private, in-person clinical assessment at our Northampton pharmacy.',
+      btnText: 'Book a Weight Management Consultation',
+      btnUrl: '/book-appointment?service=Weight%20Management%20Consultation',
+      note: 'All treatment options are subject to clinical eligibility, suitability and professional assessment. Booking a consultation does not guarantee that medication will be prescribed or supplied.'
     }
   });
 
@@ -159,20 +160,12 @@ export default function AdminWeightLossPage() {
           const cat = (s.cat || '').toLowerCase();
           const parentCat = (s.parentCategory || '').toLowerCase();
           const title = (s.title || '').toLowerCase();
+          if (slug === 'wegovy' || slug === 'mounjaro' || slug === 'wegovy-pills') return false;
           return (
-            slug === 'wegovy' ||
-            slug === 'mounjaro' ||
             slug.includes('weight') ||
-            slug.includes('wegovy') ||
-            slug.includes('mounjaro') ||
             cat.includes('weight') ||
             parentCat.includes('weight') ||
-            title.includes('weight') ||
-            title.includes('wegovy') ||
-            title.includes('mounjaro') ||
-            title.includes('ozempic') ||
-            title.includes('saxenda') ||
-            title.includes('slimming')
+            title.includes('weight')
           );
         });
         setServices(wl);
@@ -189,7 +182,7 @@ export default function AdminWeightLossPage() {
     const token = localStorage.getItem('adminToken');
     if (!token) return;
     try {
-      const res  = await fetch(`${API_URL}/api/appointments`, { headers: { Authorization: `Bearer ${token}` } });
+      const res  = await fetch(`${API_URL}/api/appointments/admin/all`, { headers: { Authorization: `Bearer ${token}` } });
       const data = await res.json();
       if (data.success) setAppts(data.data || []);
     } catch (_) {}
@@ -244,10 +237,15 @@ export default function AdminWeightLossPage() {
 
   /* ── Save CMS section ── */
   const handleSaveCMS = async (sectionKey, customPayload) => {
+    const payload = customPayload || { [sectionKey]: cmsForm[sectionKey] };
+    const complianceFlags = detectPomComplianceIssues(payload);
+    if (complianceFlags.length > 0) {
+      showToast(`Compliance warning: remove prescription medicine references (${complianceFlags.join(', ')}) before saving.`, 'error');
+      return;
+    }
     setIsSavingCMS(true);
     const token = localStorage.getItem('adminToken');
     try {
-      const payload = customPayload || { [sectionKey]: cmsForm[sectionKey] };
       const res = await fetch(`${API_URL}/api/weight-loss/cms`, {
         method: 'PUT',
         headers: {
@@ -309,13 +307,19 @@ export default function AdminWeightLossPage() {
   /* ── Save Service (create / update) ── */
   const handleSave = async (e) => {
     e.preventDefault();
-    setIsSaving(true);
     const payload = {
       ...form,
       slug: form.slug || slugify(form.title),
       features: form.featuresText.split(',').map(f => f.trim()).filter(Boolean),
     };
     delete payload.featuresText;
+
+    const complianceFlags = detectPomComplianceIssues(payload);
+    if (complianceFlags.length > 0) {
+      showToast(`Compliance warning: remove prescription medicine references (${complianceFlags.join(', ')}) before saving.`, 'error');
+      return;
+    }
+    setIsSaving(true);
 
     try {
       let res, data;
@@ -545,7 +549,7 @@ export default function AdminWeightLossPage() {
                     className="wl_input"
                     value={cmsForm.hero.tag}
                     onChange={e => setCmsForm({ ...cmsForm, hero: { ...cmsForm.hero, tag: e.target.value } })}
-                    placeholder="e.g. Pharmacy Service"
+                    placeholder="e.g. Private Weight Management Clinic"
                   />
                 </div>
                 <div className="wl_form_group">
@@ -555,7 +559,7 @@ export default function AdminWeightLossPage() {
                     className="wl_input"
                     value={cmsForm.hero.title}
                     onChange={e => setCmsForm({ ...cmsForm, hero: { ...cmsForm.hero, title: e.target.value } })}
-                    placeholder="e.g. PHARMACYly Supervised"
+                    placeholder="e.g. Professional support for your"
                     required
                   />
                 </div>
@@ -568,7 +572,7 @@ export default function AdminWeightLossPage() {
                   className="wl_input"
                   value={cmsForm.hero.highlight}
                   onChange={e => setCmsForm({ ...cmsForm, hero: { ...cmsForm.hero, highlight: e.target.value } })}
-                  placeholder="e.g. Weight Loss Program"
+                  placeholder="e.g. weight management journey"
                 />
               </div>
 
@@ -579,7 +583,7 @@ export default function AdminWeightLossPage() {
                   rows="3"
                   value={cmsForm.hero.desc}
                   onChange={e => setCmsForm({ ...cmsForm, hero: { ...cmsForm.hero, desc: e.target.value } })}
-                  placeholder="Explain your medical weight-loss approach..."
+                  placeholder="Explain your pharmacist-led weight management consultation..."
                   required
                 />
               </div>
@@ -594,7 +598,7 @@ export default function AdminWeightLossPage() {
                     className="wl_input"
                     value={cmsForm.hero.btn1Text}
                     onChange={e => setCmsForm({ ...cmsForm, hero: { ...cmsForm.hero, btn1Text: e.target.value } })}
-                    placeholder="e.g. Book Private Consultation"
+                    placeholder="e.g. Book a Weight Management Consultation"
                   />
                 </div>
                 <div className="wl_form_group">
@@ -604,7 +608,7 @@ export default function AdminWeightLossPage() {
                     className="wl_input"
                     value={cmsForm.hero.btn1Url}
                     onChange={e => setCmsForm({ ...cmsForm, hero: { ...cmsForm.hero, btn1Url: e.target.value } })}
-                    placeholder="e.g. /book-appointment?service=Weight%20Loss%20Clinic"
+                    placeholder="e.g. /book-appointment?service=Weight%20Management%20Consultation"
                   />
                 </div>
               </div>
@@ -826,7 +830,7 @@ export default function AdminWeightLossPage() {
                 <I d={ICONS.plus} s={14} /> Add Row
               </button>
             </div>
-            <p className="wl_sec_sub">Configure the column headings and every parameter comparison row shown in the Mounjaro vs Wegovy table.</p>
+            <p className="wl_sec_sub">Configure the column headings and comparison rows shown in your consultation overview table. Do not list prescription-only medicines by name.</p>
 
             <form onSubmit={e => { e.preventDefault(); handleSaveCMS('comparisonTable'); }}>
               {/* Section Header & Description */}
@@ -845,7 +849,7 @@ export default function AdminWeightLossPage() {
                         ...cmsForm,
                         comparisonTable: { ...cmsForm.comparisonTable, subtitle: e.target.value }
                       })}
-                      placeholder="e.g. TREATMENT COMPARISON"
+                      placeholder="e.g. CONSULTATION OVERVIEW"
                     />
                   </div>
                   <div className="wl_form_group">
@@ -858,7 +862,7 @@ export default function AdminWeightLossPage() {
                         ...cmsForm,
                         comparisonTable: { ...cmsForm.comparisonTable, title: e.target.value }
                       })}
-                      placeholder="e.g. Mounjaro vs Wegovy: Understanding Your Options"
+                      placeholder="e.g. What Your Consultation Includes"
                     />
                   </div>
                 </div>
@@ -898,7 +902,7 @@ export default function AdminWeightLossPage() {
                     className="wl_input"
                     value={cmsForm.comparisonTable.col2Name || ''}
                     onChange={e => setCmsForm({ ...cmsForm, comparisonTable: { ...cmsForm.comparisonTable, col2Name: e.target.value } })}
-                    placeholder="e.g. Mounjaro® (Tirzepatide)"
+                    placeholder="e.g. Initial Consultation"
                   />
                 </div>
                 <div className="wl_form_group">
@@ -908,7 +912,7 @@ export default function AdminWeightLossPage() {
                     className="wl_input"
                     value={cmsForm.comparisonTable.col3Name || ''}
                     onChange={e => setCmsForm({ ...cmsForm, comparisonTable: { ...cmsForm.comparisonTable, col3Name: e.target.value } })}
-                    placeholder="e.g. Wegovy® (Semaglutide)"
+                    placeholder="e.g. Ongoing Support"
                   />
                 </div>
               </div>
@@ -951,7 +955,7 @@ export default function AdminWeightLossPage() {
                         />
                       </div>
                       <div className="wl_form_group">
-                        <label className="wl_label">Col 2 Value (Mounjaro)</label>
+                        <label className="wl_label">Col 2 Value (Initial Consultation)</label>
                         <input
                           type="text"
                           className="wl_input"
@@ -961,11 +965,11 @@ export default function AdminWeightLossPage() {
                             updated[idx].col1 = e.target.value;
                             setCmsForm({ ...cmsForm, comparisonTable: { ...cmsForm.comparisonTable, rows: updated } });
                           }}
-                          placeholder="e.g. Tirzepatide"
+                          placeholder="e.g. Medical history & BMI check"
                         />
                       </div>
                       <div className="wl_form_group">
-                        <label className="wl_label">Col 3 Value (Wegovy)</label>
+                        <label className="wl_label">Col 3 Value (Ongoing Support)</label>
                         <input
                           type="text"
                           className="wl_input"
@@ -975,7 +979,7 @@ export default function AdminWeightLossPage() {
                             updated[idx].col2 = e.target.value;
                             setCmsForm({ ...cmsForm, comparisonTable: { ...cmsForm.comparisonTable, rows: updated } });
                           }}
-                          placeholder="e.g. Semaglutide"
+                          placeholder="e.g. Progress & safety reviews"
                         />
                       </div>
                     </div>
@@ -1452,7 +1456,7 @@ export default function AdminWeightLossPage() {
                 <div className="wl_form_group">
                   <label className="wl_label">Service Title <span className="wl_req">*</span></label>
                   <input
-                    className="wl_input" required placeholder="e.g. Wegovy Weight Management"
+                    className="wl_input" required placeholder="e.g. Weight Management Consultation"
                     value={form.title}
                     onChange={e => setForm({ ...form, title: e.target.value, slug: slugify(e.target.value), cat: 'Weight Loss', parentCategory: 'Weight Management' })}
                   />
@@ -1472,7 +1476,7 @@ export default function AdminWeightLossPage() {
                 <label className="wl_label">Description <span className="wl_req">*</span></label>
                 <textarea
                   className="wl_textarea" rows="3" required
-                  placeholder="PHARMACY description of this weight-loss service or treatment programme…"
+                  placeholder="Consultation-focused description (avoid naming prescription medicines)…"
                   value={form.desc}
                   onChange={e => setForm({ ...form, desc: e.target.value })}
                 />
@@ -1485,7 +1489,7 @@ export default function AdminWeightLossPage() {
                 </label>
                 <textarea
                   className="wl_textarea" rows="2"
-                  placeholder="Weekly injection, PHARMACYly proven, Personalised plan, NHS eligible…"
+                  placeholder="Comprehensive clinical assessment, Medical history review, Individualised nutrition plan…"
                   value={form.featuresText}
                   onChange={e => setForm({ ...form, featuresText: e.target.value })}
                 />

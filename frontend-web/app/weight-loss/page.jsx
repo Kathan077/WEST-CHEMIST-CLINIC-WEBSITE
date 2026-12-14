@@ -2,11 +2,12 @@ import React from 'react';
 import WeightLossContent from './WeightLossContent';
 
 import { API_URL } from '@/config';
+import { fetchWithTimeout } from '@/lib/fetchWithTimeout';
 
 export const metadata = {
-    title: 'Weight Loss & Medical Management - West Chemist',
-    description: 'Achieve sustainable, PHARMACYly supervised weight loss at West Chemist. We offer weekly Wegovy and Mounjaro injections with GPhC prescription oversight.',
-    keywords: 'weight loss, wegovy, mounjaro, semaglutide, tirzepatide, weight management, west chemist',
+    title: 'Private Weight Management Clinic Northampton | Consultation - West Chemist',
+    description: 'Pharmacist-led private weight management clinic in Northampton. Comprehensive clinical assessment, medical history review, personalised guidance, and ongoing monitoring.',
+    keywords: 'private weight management clinic northampton, weight management consultation northampton, pharmacist weight management, west chemist northampton',
 };
 
 export const dynamic = 'force-dynamic';
@@ -15,7 +16,7 @@ export const revalidate = 0;
 export default async function WeightLossPage() {
     let initialCMS = null;
     try {
-        const res = await fetch(`${API_URL}/api/weight-loss/cms?t=${Date.now()}`, { cache: 'no-store' });
+        const res = await fetchWithTimeout(`${API_URL}/api/weight-loss/cms?t=${Date.now()}`, { cache: 'no-store' }, 5000);
         const json = await res.json();
         if (json.success && json.data) {
             initialCMS = json.data;

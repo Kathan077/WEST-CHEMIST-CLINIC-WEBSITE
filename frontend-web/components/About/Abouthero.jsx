@@ -42,12 +42,21 @@ export default function AboutHero({ initialHero }) {
 
             <div className="med_h_content">
                 <div className="med_h_badge_container" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-                    <span className="med_h_badge">
+                    <a
+                        href="https://www.pharmacyregulation.org/registers/pharmacy/registrationnumber/1035465"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="med_h_badge"
+                        style={{ textDecoration: 'none' }}
+                    >
                         <span className="med_badge_dot"></span>
-                        GPhC Reg. No: 1035465
-                    </span>
+                        GPhC Reg. No: 1035465 (Verify ↗)
+                    </a>
                     <span className="med_h_badge">
                         Superintendent Pharmacist: Viren Bhatia
+                    </span>
+                    <span className="med_h_badge">
+                        Operated by Kalki Health Ltd
                     </span>
                 </div>
 
@@ -65,10 +74,26 @@ export default function AboutHero({ initialHero }) {
                     {heroData.content}
                 </p>
 
-                <div className="med_h_actions">
+                <div className="med_h_actions" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: 'center' }}>
                     <Link href="/book-appointment" className="med_btn_primary">
                         <span className="med_btn_text">Book an Appointment</span>
                         <div className="med_btn_hover_wave"></div>
+                    </Link>
+                    <Link
+                        href="/pharmacy-registration"
+                        style={{
+                            padding: '14px 24px',
+                            borderRadius: '999px',
+                            border: '1.5px solid rgba(45, 27, 105, 0.25)',
+                            color: '#2d1b69',
+                            fontWeight: 700,
+                            textDecoration: 'none',
+                            background: 'rgba(255,255,255,0.85)',
+                            display: 'inline-flex',
+                            alignItems: 'center'
+                        }}
+                    >
+                        Ownership &amp; GPhC Registration
                     </Link>
                 </div>
             </div>

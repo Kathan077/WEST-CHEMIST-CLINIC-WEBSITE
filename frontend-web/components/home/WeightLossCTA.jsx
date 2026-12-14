@@ -7,14 +7,14 @@ import './WeightLossCTA.css';
 
 const DEFAULT_WL = {
     title: 'Personalised Weight Management',
-    desc: 'Looking to achieve and maintain a healthier weight? West Chemist offers personalised weight management support tailored to your needs and goals. Our pharmacy team provides professional guidance, treatment information, and ongoing support to help you make informed decisions throughout your journey.',
+    desc: 'Looking to achieve and maintain a healthier weight safely? West Chemist offers private, pharmacist-led consultations focused on your overall health, lifestyle, and clinical suitability. All treatment options are subject to clinical assessment, and booking a consultation does not guarantee medication will be prescribed.',
     image: '/images/e0dc23d6-3cb0-4a6a-9076-058313605f8d.png',
-    ctaText: 'Start Your Weight Loss Journey',
+    ctaText: 'Book a Weight Management Consultation',
     ctaUrl: '/weight-loss',
     bullets: [
-        'Personalized expert support',
-        'In-person consultations available at our pharmacy',
-        'Flexible appointment options, including evening slots'
+        'Comprehensive clinical assessment & medical history review',
+        'In-person consultations in our Northampton pharmacy',
+        'Individualised lifestyle, nutritional & ongoing monitoring support'
     ]
 };
 
@@ -54,11 +54,13 @@ export default function WeightLossCTA() {
                         ? sec.bullets.map(b => b.replace(/In-person or secure online consultations available/gi, 'In-person consultations available at our pharmacy').replace(/online/gi, 'in-person'))
                         : DEFAULT_WL.bullets;
 
+                    const rawCtaText = (sec.ctaText || DEFAULT_WL.ctaText)
+                        .replace(/Start Your Weight Loss Journey/gi, 'Book a Weight Management Consultation');
                     setWlData({
                         title: sec.title || DEFAULT_WL.title,
                         desc: cleanedDesc,
                         image: sec.image || DEFAULT_WL.image,
-                        ctaText: sec.ctaText || DEFAULT_WL.ctaText,
+                        ctaText: rawCtaText,
                         ctaUrl: sec.ctaUrl || DEFAULT_WL.ctaUrl,
                         bullets: cleanedBullets
                     });
@@ -135,7 +137,7 @@ export default function WeightLossCTA() {
                     <div className="wl_image_inner">
                         <img 
                             src={getImageUrl(wlData.image) || null} 
-                            alt="Weight Loss Consultation" 
+                            alt="Weight Management Consultation" 
                             className="wl_img" 
                         />
                         

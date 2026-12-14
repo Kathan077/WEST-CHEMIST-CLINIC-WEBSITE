@@ -114,7 +114,7 @@ const getPatientById = async (req, res) => {
   try {
     const patient = await Patient.findById(req.params.id);
     if (!patient) {
-      return res.status(444).json({
+      return res.status(404).json({
         success: false,
         message: 'Patient not found'
       });
@@ -153,7 +153,7 @@ const updatePatientStatus = async (req, res) => {
     );
 
     if (!patient) {
-      return res.status(444).json({
+      return res.status(404).json({
         success: false,
         message: 'Patient not found'
       });

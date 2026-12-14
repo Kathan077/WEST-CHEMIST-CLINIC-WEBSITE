@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const { requireAdminAuth } = require('../middleware/authMiddleware');
 const {
   getAllContents,
   getContentByKey,
@@ -10,7 +11,7 @@ const {
 router.get('/', getAllContents);
 router.get('/:key', getContentByKey);
 
-// Admin endpoints
-router.put('/:key', updateContentByKey);
+// Admin endpoints (Protected by Admin JWT)
+router.put('/:key', requireAdminAuth, updateContentByKey);
 
 module.exports = router;

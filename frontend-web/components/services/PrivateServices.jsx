@@ -93,6 +93,11 @@ export default function PrivateServices({ initialHeader }) {
 
                             <div className="ps_info">
                                 <h3 className="ps_card_title">{s.title}</h3>
+                                {s.price && (
+                                    <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#008473', marginBottom: '6px' }}>
+                                        {s.price}{s.priceNote ? ` • ${s.priceNote}` : ''}
+                                    </div>
+                                )}
                                 <p className="ps_card_desc">{s.desc}</p>
 
                                 <div className="ps_actions">

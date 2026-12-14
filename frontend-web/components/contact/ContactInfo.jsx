@@ -105,8 +105,8 @@ export default function ContactInfo() {
       )
     },
     {
-      title: "GPhC Regulation",
-      detail: "GPhC Reg No: 1035465\nSuperintendent: Viren Bhatia",
+      title: "GPhC Regulation & Owner",
+      detail: "Owner: Kalki Health Ltd\nGPhC Reg No: 1035465\nSuperintendent: Viren Bhatia",
       icon: (
         <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
       )
@@ -148,6 +148,55 @@ export default function ContactInfo() {
       {dynamicContactDetails.map((item, i) => (
         <TiltCard key={i} item={item} cardVariants={cardVariants} />
       ))}
+      {/* Legal & Complaints quick links on Contact Us */}
+      <div
+        style={{
+          marginTop: "24px",
+          padding: "18px 22px",
+          borderRadius: "16px",
+          background: "#f8fafc",
+          border: "1px solid #e2e8f0",
+          display: "flex",
+          flexWrap: "wrap",
+          gap: "12px",
+          alignItems: "center",
+          justifyContent: "space-between",
+        }}
+      >
+        <div style={{ fontSize: "0.9rem", color: "#334155", fontWeight: 600 }}>
+          Need to submit feedback, raise a complaint, or verify our registration?
+        </div>
+        <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
+          <a
+            href="/complaints-procedure"
+            style={{
+              padding: "9px 16px",
+              borderRadius: "10px",
+              background: "#2d1b69",
+              color: "#ffffff",
+              fontWeight: 700,
+              fontSize: "0.86rem",
+              textDecoration: "none",
+            }}
+          >
+            Complaints Procedure
+          </a>
+          <a
+            href="/pharmacy-registration"
+            style={{
+              padding: "9px 16px",
+              borderRadius: "10px",
+              border: "1.5px solid #2d1b69",
+              color: "#2d1b69",
+              fontWeight: 700,
+              fontSize: "0.86rem",
+              textDecoration: "none",
+            }}
+          >
+            Ownership &amp; GPhC Details
+          </a>
+        </div>
+      </div>
     </motion.div>
   );
 }

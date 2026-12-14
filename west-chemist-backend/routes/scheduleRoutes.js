@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const { requireAdminAuth } = require('../middleware/authMiddleware');
 const {
   getSchedulesAndHolidays,
   bulkSaveSchedules,
@@ -10,25 +11,15 @@ const {
   importSchedules
 } = require('../controllers/scheduleController');
 
-// Retrieve all scheduling settings
+// Retrieve all scheduling settings (Public for booking calendar)
 router.get('/', getSchedulesAndHolidays);
 
-// Update/Save slots and timings
-router.post('/bulk-save', bulkSaveSchedules);
-
-// Toggle open/closed status for dates
-router.post('/clinic-toggle', toggleClinicStatus);
-
-// Bulk insert holidays
-router.post('/holiday-bulk', bulkSaveHolidays);
-
-// Delete/Remove holidays
-router.post('/holiday-remove', removeHolidays);
-
-// Clear custom overridden dates
-router.post('/clear', clearSchedules);
-
-// Database import backup dump
-router.post('/import', importSchedules);
+// Admin schedule write endpoints (Protected by Admin JWT)
+router.post('/bulk-save', requireAdminAuth, bulkSaveSchedules);
+router.post('/clinic-toggle', requireAdminAuth, toggleClinicStatus);
+router.post('/holiday-bulk', requireAdminAuth, bulkSaveHolidays);
+router.post('/holiday-remove', requireAdminAuth, removeHolidays);
+router.post('/clear', requireAdminAuth, clearSchedules);
+router.post('/import', requireAdminAuth, importSchedules);
 
 module.exports = router;

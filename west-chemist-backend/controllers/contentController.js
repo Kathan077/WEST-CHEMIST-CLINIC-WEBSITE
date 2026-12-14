@@ -1,5 +1,12 @@
 const PageContent = require('../models/PageContent');
-const { PRIVACY_POLICY, TERMS_OF_SERVICE } = require('../config/legalContents');
+const {
+  PRIVACY_POLICY,
+  TERMS_OF_SERVICE,
+  COMPLAINTS_PROCEDURE,
+  PHARMACY_REGISTRATION,
+  COOKIE_POLICY,
+  ACCESSIBILITY_STATEMENT
+} = require('../config/legalContents');
 
 // @desc    Get all page contents
 // @route   GET /api/contents
@@ -32,21 +39,38 @@ const getContentByKey = async (req, res) => {
 
     const isPrivacy = ['privacy', 'privacy_policy', 'privacy-policy'].includes(key) || ['privacy', 'privacy_policy', 'privacy-policy'].includes(alternativeKey);
     const isTerms = ['terms', 'terms_and_conditions', 'terms-and-conditions', 'terms-conditions', 'terms_conditions'].includes(key) || ['terms', 'terms_and_conditions', 'terms-and-conditions', 'terms-conditions', 'terms_conditions'].includes(alternativeKey);
+    const isComplaints = ['complaints', 'complaints_procedure', 'complaints-procedure'].includes(key) || ['complaints', 'complaints_procedure', 'complaints-procedure'].includes(alternativeKey);
+    const isRegistration = ['pharmacy_registration', 'pharmacy-registration', 'registration'].includes(key) || ['pharmacy_registration', 'pharmacy-registration'].includes(alternativeKey);
+    const isCookie = ['cookie_policy', 'cookie-policy', 'cookies'].includes(key) || ['cookie_policy', 'cookie-policy'].includes(alternativeKey);
+    const isAccessibility = ['accessibility_statement', 'accessibility-statement', 'accessibility'].includes(key) || ['accessibility_statement', 'accessibility-statement'].includes(alternativeKey);
 
     const searchKeys = [key, alternativeKey, underscoreKey];
     if (isPrivacy) searchKeys.push('privacy_policy', 'privacy-policy', 'privacy');
     if (isTerms) searchKeys.push('terms_and_conditions', 'terms-and-conditions', 'terms-conditions', 'terms');
+    if (isComplaints) searchKeys.push('complaints_procedure', 'complaints-procedure', 'complaints');
+    if (isRegistration) searchKeys.push('pharmacy_registration', 'pharmacy-registration');
+    if (isCookie) searchKeys.push('cookie_policy', 'cookie-policy');
+    if (isAccessibility) searchKeys.push('accessibility_statement', 'accessibility-statement');
 
     let content = await PageContent.findOne({
       key: { $in: searchKeys }
     });
 
-    if (content && content.content && content.content.includes('East London')) {
-      if (isPrivacy) {
+    if (content && content.content) {
+      if (isPrivacy && (content.content.includes('East London') || !content.content.includes('ico.org.uk'))) {
         content.content = PRIVACY_POLICY.content;
+        content.title = PRIVACY_POLICY.title;
+        content.metadata = PRIVACY_POLICY.metadata;
         await content.save();
-      } else if (isTerms) {
+      } else if (isTerms && (content.content.includes('East London') || !content.content.includes('13. Governing law'))) {
         content.content = TERMS_OF_SERVICE.content;
+        content.title = TERMS_OF_SERVICE.title;
+        content.metadata = TERMS_OF_SERVICE.metadata;
+        await content.save();
+      } else if (isComplaints && !content.content.includes('Integrated Care Board')) {
+        content.content = COMPLAINTS_PROCEDURE.content;
+        content.title = COMPLAINTS_PROCEDURE.title;
+        content.metadata = COMPLAINTS_PROCEDURE.metadata;
         await content.save();
       }
     }
@@ -67,6 +91,38 @@ const getContentByKey = async (req, res) => {
           content: TERMS_OF_SERVICE.content,
           section: TERMS_OF_SERVICE.section,
           metadata: TERMS_OF_SERVICE.metadata
+        });
+      } else if (isComplaints) {
+        content = await PageContent.create({
+          key: 'complaints_procedure',
+          title: COMPLAINTS_PROCEDURE.title,
+          content: COMPLAINTS_PROCEDURE.content,
+          section: COMPLAINTS_PROCEDURE.section,
+          metadata: COMPLAINTS_PROCEDURE.metadata
+        });
+      } else if (isRegistration) {
+        content = await PageContent.create({
+          key: 'pharmacy_registration',
+          title: PHARMACY_REGISTRATION.title,
+          content: PHARMACY_REGISTRATION.content,
+          section: PHARMACY_REGISTRATION.section,
+          metadata: PHARMACY_REGISTRATION.metadata
+        });
+      } else if (isCookie) {
+        content = await PageContent.create({
+          key: 'cookie_policy',
+          title: COOKIE_POLICY.title,
+          content: COOKIE_POLICY.content,
+          section: COOKIE_POLICY.section,
+          metadata: COOKIE_POLICY.metadata
+        });
+      } else if (isAccessibility) {
+        content = await PageContent.create({
+          key: 'accessibility_statement',
+          title: ACCESSIBILITY_STATEMENT.title,
+          content: ACCESSIBILITY_STATEMENT.content,
+          section: ACCESSIBILITY_STATEMENT.section,
+          metadata: ACCESSIBILITY_STATEMENT.metadata
         });
       } else if (key === 'clinic-hours' || alternativeKey === 'clinic-hours') {
         content = await PageContent.create({

@@ -15,6 +15,10 @@ const getServicesCMS = async (req, res) => {
 
     // Ensure default items exist if empty
     let needsSave = false;
+    if (cms.sectionHeaders?.nhs?.eyebrow && /Official NHS Healthcare Partner/i.test(cms.sectionHeaders.nhs.eyebrow)) {
+      cms.sectionHeaders.nhs.eyebrow = 'NHS Pharmacy Services Available';
+      needsSave = true;
+    }
     if (!cms.benefits?.items || cms.benefits.items.length === 0) {
       cms.benefits = cms.benefits || {};
       cms.benefits.items = [
@@ -30,7 +34,7 @@ const getServicesCMS = async (req, res) => {
         },
         {
           title: 'Private Consultation',
-          desc: 'Discuss your health in complete confidence in our dedicated private consultation rooms.',
+          desc: 'Discuss your health in complete confidence in our dedicated private consultation room.',
           icon: 'shield'
         }
       ];

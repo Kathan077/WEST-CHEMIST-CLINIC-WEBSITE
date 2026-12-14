@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const serviceUpload = require('../middleware/serviceUploadMiddleware');
+const { requireAdminAuth } = require('../middleware/authMiddleware');
 const {
   getAllServices,
   getServiceBySlug,
@@ -13,8 +14,8 @@ const {
 router.get('/', getAllServices);
 router.get('/:slug', getServiceBySlug);
 
-// Service Image Upload Endpoint
-router.post('/upload', serviceUpload.single('image'), (req, res) => {
+// Service Image Upload Endpoint (Protected by Admin JWT)
+router.post('/upload', requireAdminAuth, serviceUpload.single('image'), (req, res) => {
   try {
     if (!req.file) {
       return res.status(400).json({
@@ -40,10 +41,10 @@ router.post('/upload', serviceUpload.single('image'), (req, res) => {
   }
 });
 
-// Admin CRUD endpoints
-router.post('/', createService);
-router.put('/:id', updateService);
-router.delete('/:id', deleteService);
+// Admin CRUD endpoints (Protected by Admin JWT)
+router.post('/', requireAdminAuth, createService);
+router.put('/:id', requireAdminAuth, updateService);
+router.delete('/:id', requireAdminAuth, deleteService);
 
 module.exports = router;
 

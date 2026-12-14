@@ -89,6 +89,11 @@ export default function TravelClinic({ initialHeader }) {
 
                             <div className="tc_info">
                                 <h3 className="tc_card_title">{s.title}</h3>
+                                {s.price && (
+                                    <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#008473', marginBottom: '6px' }}>
+                                        {s.price}{s.priceNote ? ` • ${s.priceNote}` : ''}
+                                    </div>
+                                )}
                                 <p className="tc_card_desc">{s.desc}</p>
 
                                 <div className="tc_actions">

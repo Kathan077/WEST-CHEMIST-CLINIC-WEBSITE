@@ -1,4 +1,22 @@
 const Blog = require('../models/Blog');
+const { LEGACY_POM_BLOG_SLUGS, detectPomComplianceIssues, sanitizeServiceText } = require('../utils/pomCompliance');
+
+const COMPLIANT_WL_BLOG = {
+  title: 'Understanding Clinical Weight Management: What to Expect at Your Consultation',
+  slug: 'clinical-weight-management-consultation',
+  subject: 'Weight Management',
+  description: `<p>Achieving sustainable weight management can be challenging, and safe, long-term progress benefits from structured clinical oversight rather than guesswork alone.</p>
+<h3>What happens during an assessment?</h3>
+<p>At West Chemist in Northampton, our GPhC-registered pharmacist conducts a private, face-to-face consultation covering:</p>
+<ul>
+  <li>A comprehensive review of your medical history, current medication, and health goals.</li>
+  <li>Height, weight, BMI, and relevant health measurements where clinically appropriate.</li>
+  <li>Individualised nutrition, lifestyle, and clinically appropriate support options where suitable.</li>
+</ul>
+<h3>Important clinical note</h3>
+<p>All treatment options depend on clinical eligibility, suitability, and professional assessment. Booking a consultation does not guarantee that medication will be prescribed or supplied. Visit our <a href="/weight-loss">Weight Management Clinic page</a> for further details.</p>`,
+  images: ['https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=1200&q=80']
+};
 
 // Get all blogs
 const getAllBlogs = async (req, res) => {
@@ -12,13 +30,25 @@ const getAllBlogs = async (req, res) => {
       ]
     });
 
+    // Migrate legacy POM-titled weight-loss blog if present in database
+    await Blog.updateMany(
+      { slug: { $in: Array.from(LEGACY_POM_BLOG_SLUGS) } },
+      { $set: COMPLIANT_WL_BLOG }
+    );
+
     // Migration helper: fix any blog with broken/empty images in database
     await Blog.updateMany(
       { $or: [ { images: { $size: 0 } }, { images: "https://images.unsplash.com/photo-1559839734-2b71f1536783?w=800&q=80" } ] },
       { $set: { images: ["https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?w=800&q=80"] } }
     );
 
-    const blogs = await Blog.find().sort({ date: -1 });
+    const rawBlogs = await Blog.find().sort({ date: -1 });
+    const blogs = rawBlogs.map((b) => {
+      const obj = b.toObject();
+      obj.title = sanitizeServiceText(obj.title);
+      obj.description = sanitizeServiceText(obj.description);
+      return obj;
+    });
     res.status(200).json({
       success: true,
       count: blogs.length,
@@ -36,16 +66,31 @@ const getAllBlogs = async (req, res) => {
 // Get blog by slug
 const getBlogBySlug = async (req, res) => {
   try {
-    const blog = await Blog.findOne({ slug: req.params.slug.toLowerCase() });
+    const reqSlug = String(req.params.slug || '').toLowerCase().trim();
+    if (LEGACY_POM_BLOG_SLUGS.has(reqSlug)) {
+      await Blog.updateMany(
+        { slug: reqSlug },
+        { $set: COMPLIANT_WL_BLOG }
+      );
+      const migrated = await Blog.findOne({ slug: COMPLIANT_WL_BLOG.slug });
+      if (migrated) {
+        return res.status(200).json({ success: true, data: migrated });
+      }
+    }
+
+    const blog = await Blog.findOne({ slug: reqSlug });
     if (!blog) {
       return res.status(404).json({
         success: false,
         message: 'Blog post not found'
       });
     }
+    const obj = blog.toObject();
+    obj.title = sanitizeServiceText(obj.title);
+    obj.description = sanitizeServiceText(obj.description);
     res.status(200).json({
       success: true,
-      data: blog
+      data: obj
     });
   } catch (error) {
     res.status(500).json({
@@ -76,6 +121,14 @@ const createBlog = async (req, res) => {
     }
 
     const trimmedSlug = slug.trim().toLowerCase();
+
+    const complianceFlags = detectPomComplianceIssues({ title, slug: trimmedSlug, subject, description });
+    if (complianceFlags.length > 0) {
+      return res.status(400).json({
+        success: false,
+        message: `UK medicines advertising rules prohibit promoting prescription-only medicines in public articles (${complianceFlags.join(', ')}).`
+      });
+    }
 
     // Check if slug is unique
     const existingBlog = await Blog.findOne({ slug: trimmedSlug });
@@ -130,8 +183,24 @@ const updateBlog = async (req, res) => {
       });
     }
 
+    const complianceFlags = detectPomComplianceIssues({ title, slug, subject, description });
+    if (complianceFlags.length > 0) {
+      return res.status(400).json({
+        success: false,
+        message: `UK medicines advertising rules prohibit promoting prescription-only medicines in public articles (${complianceFlags.join(', ')}).`
+      });
+    }
+
     if (slug) {
       const trimmedSlug = slug.trim().toLowerCase();
+
+    const complianceFlags = detectPomComplianceIssues({ title, slug: trimmedSlug, subject, description });
+    if (complianceFlags.length > 0) {
+      return res.status(400).json({
+        success: false,
+        message: `UK medicines advertising rules prohibit promoting prescription-only medicines in public articles (${complianceFlags.join(', ')}).`
+      });
+    }
       // Check if slug is already taken by another blog
       const existingBlog = await Blog.findOne({ slug: trimmedSlug, _id: { $ne: blogId } });
       if (existingBlog) {

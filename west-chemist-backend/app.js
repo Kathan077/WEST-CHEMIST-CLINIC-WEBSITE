@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const morgan = require('morgan');
 const path = require('path');
+const { securityHeaders, createRateLimiter } = require('./middleware/securityMiddleware');
 
 // Load Route Handlers
 const patientRoutes = require('./routes/patientRoutes');
@@ -19,9 +20,12 @@ const weightLossRoutes = require('./routes/weightLossRoutes');
 const servicesCMSRoutes = require('./routes/servicesCMSRoutes');
 const vaccinationCMSRoutes = require('./routes/vaccinationCMSRoutes');
 const blogCMSRoutes = require('./routes/blogCMSRoutes');
+const complaintRoutes = require('./routes/complaintRoutes');
 
 // Initialize Express App
 const app = express();
+app.disable('x-powered-by');
+app.use(securityHeaders);
 
 // High-Performance Middleware: Gzip/Brotli compression
 const compression = require('compression');
@@ -124,11 +128,22 @@ app.get('/', (req, res) => {
   });
 });
 
+const authLimiter = createRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 25,
+  message: 'Too many login attempts. Please try again in 15 minutes.'
+});
+const bookingLimiter = createRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 60,
+  message: 'Too many booking requests from this network. Please wait a few minutes.'
+});
+
 // API Routes mounting
-app.use('/api/patients', patientRoutes);
-app.use('/api/verifications', verificationRoutes);
-app.use('/api/appointments', appointmentRoutes);
-app.use('/api/admin', adminRoutes);
+app.use('/api/patients', bookingLimiter, patientRoutes);
+app.use('/api/verifications', bookingLimiter, verificationRoutes);
+app.use('/api/appointments', bookingLimiter, appointmentRoutes);
+app.use('/api/admin', authLimiter, adminRoutes);
 app.use('/api/services', serviceRoutes);
 app.use('/api/contents', contentRoutes);
 app.use('/api/categories', categoryRoutes);
@@ -140,6 +155,7 @@ app.use('/api/weight-loss', weightLossRoutes);
 app.use('/api/services-cms', servicesCMSRoutes);
 app.use('/api/vaccination-cms', vaccinationCMSRoutes);
 app.use('/api/blogs-cms', blogCMSRoutes);
+app.use('/api/complaints', bookingLimiter, complaintRoutes);
 
 // Fallback 404 handler for unmatched routes
 app.use((req, res, next) => {
