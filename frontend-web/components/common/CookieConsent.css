@@ -1,0 +1,159 @@
+.wcc_cookie_banner {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 32px);
+  max-width: 920px;
+  max-height: calc(100dvh - 28px);
+  overflow-y: auto;
+  z-index: 9998;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 18px 24px;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.16);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  box-sizing: border-box;
+}
+
+.wcc_cookie_text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wcc_cookie_title {
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1.3;
+  color: #2d1b69;
+  margin: 0;
+}
+
+.wcc_cookie_desc {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: #475569;
+}
+
+.wcc_cookie_link_primary {
+  color: #2d1b69;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.wcc_cookie_link_secondary {
+  color: #008473;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.wcc_cookie_actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.wcc_cookie_btn_essential,
+.wcc_cookie_btn_accept {
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.84rem;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  text-align: center;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.wcc_cookie_btn_essential {
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+}
+
+.wcc_cookie_btn_essential:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+}
+
+.wcc_cookie_btn_accept {
+  border: none;
+  background: linear-gradient(135deg, #4b2d71, #008473);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(75, 45, 113, 0.22);
+}
+
+.wcc_cookie_btn_accept:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(75, 45, 113, 0.3);
+}
+
+/* Tablet & smaller screens */
+@media (max-width: 768px) {
+  .wcc_cookie_banner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 18px 20px;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    max-width: 560px;
+  }
+
+  .wcc_cookie_actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .wcc_cookie_btn_essential,
+  .wcc_cookie_btn_accept {
+    width: 100%;
+    padding: 11px 14px;
+  }
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+  .wcc_cookie_banner {
+    width: calc(100% - 24px);
+    padding: 15px 16px;
+    border-radius: 14px;
+    gap: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .wcc_cookie_title {
+    font-size: 0.94rem;
+  }
+
+  .wcc_cookie_desc {
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  .wcc_cookie_btn_essential,
+  .wcc_cookie_btn_accept {
+    font-size: 0.82rem;
+    padding: 10px 12px;
+  }
+}
+
+/* Ultra-narrow viewports */
+@media (max-width: 340px) {
+  .wcc_cookie_actions {
+    grid-template-columns: 1fr;
+  }
+}
+
